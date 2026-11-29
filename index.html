@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>NutriTurno</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23F3A53C'/><g fill='%232B1710' color='%232B1710' transform='translate(9 6) scale(.72)'><ellipse cx='32' cy='58' rx='27' ry='3.4' opacity='0'/><path d='M32 12c-9 0-15 8-15 18 0 8 4 14 8 17h14c4-3 8-9 8-17 0-10-6-18-15-18z'/><g transform='rotate(32 22 46)'><ellipse cx='22' cy='49' rx='5.2' ry='10'/><rect x='20.6' y='56' width='2.8' height='5' rx='1.2'/><circle cx='20.4' cy='62' r='2.3'/><circle cx='23.8' cy='62' r='2.3'/></g><g transform='rotate(-32 42 46)'><ellipse cx='42' cy='49' rx='5.2' ry='10'/><rect x='40.6' y='56' width='2.8' height='5' rx='1.2'/><circle cx='40.2' cy='62' r='2.3'/><circle cx='43.6' cy='62' r='2.3'/></g><g transform='rotate(18 15 28)'><ellipse cx='15' cy='29' rx='4.2' ry='9'/></g><g transform='rotate(-18 49 28)'><ellipse cx='49' cy='29' rx='4.2' ry='9'/></g><path d='M26 7c-2-2 2-3 0-5M32 7c-2-2 2-3 0-5M38 7c-2-2 2-3 0-5' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></g></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23F3A53C'/%3E%3Cg fill='%232B1710' color='%232B1710' transform='translate(9 6) scale(.72)'%3E%3Cellipse cx='32' cy='58' rx='27' ry='3.4' opacity='0'/%3E%3Cpath d='M32 12c-9 0-15 8-15 18 0 8 4 14 8 17h14c4-3 8-9 8-17 0-10-6-18-15-18z'/%3E%3Cg transform='rotate(32 22 46)'%3E%3Cellipse cx='22' cy='49' rx='5.2' ry='10'/%3E%3Crect x='20.6' y='56' width='2.8' height='5' rx='1.2'/%3E%3Ccircle cx='20.4' cy='62' r='2.3'/%3E%3Ccircle cx='23.8' cy='62' r='2.3'/%3E%3C/g%3E%3Cg transform='rotate(-32 42 46)'%3E%3Cellipse cx='42' cy='49' rx='5.2' ry='10'/%3E%3Crect x='40.6' y='56' width='2.8' height='5' rx='1.2'/%3E%3Ccircle cx='40.2' cy='62' r='2.3'/%3E%3Ccircle cx='43.6' cy='62' r='2.3'/%3E%3C/g%3E%3Cg transform='rotate(18 15 28)'%3E%3Cellipse cx='15' cy='29' rx='4.2' ry='9'/%3E%3C/g%3E%3Cg transform='rotate(-18 49 28)'%3E%3Cellipse cx='49' cy='29' rx='4.2' ry='9'/%3E%3C/g%3E%3Cpath d='M26 7c-2-2 2-3 0-5M32 7c-2-2 2-3 0-5M38 7c-2-2 2-3 0-5' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1939,6 +1939,15 @@ function pagar(){
     return;
   }
   clearNameError();
+  // if the card form is filled but not saved yet, save it now (validates; shows the inline error if something is wrong)
+  if (payMethod === 'card' && !profile.card){
+    const numEl = document.getElementById('card-number');
+    if (numEl && numEl.value.replace(/\D/g,'').length){
+      saveCard(null, 'card');
+      if (!profile.card) return;                       // inline error already shown on the field
+      document.getElementById('confirmar-error').hidden = true;
+    }
+  }
   if (payMethod === 'card' && !profile.card){
     const err = document.getElementById('confirmar-error');
     err.hidden = false;

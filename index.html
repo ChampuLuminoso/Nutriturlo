@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NutriTurno — Proyecto final</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+=======
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>NutriTurno</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23F3A53C'/><g fill='%232B1710' color='%232B1710' transform='translate(9 6) scale(.72)'><ellipse cx='32' cy='58' rx='27' ry='3.4' opacity='0'/><path d='M32 12c-9 0-15 8-15 18 0 8 4 14 8 17h14c4-3 8-9 8-17 0-10-6-18-15-18z'/><g transform='rotate(32 22 46)'><ellipse cx='22' cy='49' rx='5.2' ry='10'/><rect x='20.6' y='56' width='2.8' height='5' rx='1.2'/><circle cx='20.4' cy='62' r='2.3'/><circle cx='23.8' cy='62' r='2.3'/></g><g transform='rotate(-32 42 46)'><ellipse cx='42' cy='49' rx='5.2' ry='10'/><rect x='40.6' y='56' width='2.8' height='5' rx='1.2'/><circle cx='40.2' cy='62' r='2.3'/><circle cx='43.6' cy='62' r='2.3'/></g><g transform='rotate(18 15 28)'><ellipse cx='15' cy='29' rx='4.2' ry='9'/></g><g transform='rotate(-18 49 28)'><ellipse cx='49' cy='29' rx='4.2' ry='9'/></g><path d='M26 7c-2-2 2-3 0-5M32 7c-2-2 2-3 0-5M38 7c-2-2 2-3 0-5' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+>>>>>>> parent of d7ba994 (AUtomatico scan de uso)
 <style>
 :root {
   --coffee: #211108;
@@ -198,6 +207,469 @@ body {
   .tl{flex-direction:column}
   .stepper{flex-wrap:wrap; row-gap:14px} .step-line{display:none}
 }
+<<<<<<< HEAD
+=======
+.toolbar-group{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.toolbar h1{font-size:1.1rem}
+.toolbar p{margin:2px 0 0; font-size:.8rem; color:var(--muted)}
+.seg{display:flex; border:1.5px solid var(--border); border-radius:999px; padding:3px; background:var(--card)}
+.seg button{
+  border:none; background:none; padding:7px 14px; border-radius:999px; font-size:.82rem; font-weight:700;
+  color:var(--muted); cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--amber); color:#2B1710}
+.demo-link{
+  font-size:.78rem; color:var(--amber-d); background:none; border:1.5px dashed var(--border);
+  padding:6px 12px; border-radius:999px; cursor:pointer; font-weight:700;
+}
+.demo-link[aria-pressed="true"]{background:var(--tomato-bg); border-color:var(--tomato); color:var(--tomato)}
+.demo-link:disabled{opacity:.45; cursor:not-allowed}
+.demo-time{
+  font-size:.78rem; color:var(--amber-d); font-weight:700; display:flex; align-items:center; gap:6px;
+  border:1.5px dashed var(--border); padding:6px 12px; border-radius:999px;
+}
+.demo-time input{
+  width:52px; border:1px solid var(--border); border-radius:8px; padding:3px 6px; font:inherit; font-weight:700;
+  color:var(--ink); background:var(--card);
+}
+
+
+/* ---- live region (visually hidden) ---- */
+.visually-hidden{
+  position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;
+}
+
+/* ---- device frame ---- */
+.stage{max-width:1560px; margin:0 auto; display:flex; justify-content:center}
+.device{
+  width:100%; max-width:480px; background:var(--card); border:1px solid var(--border);
+  border-radius:28px; overflow:hidden; box-shadow:0 20px 50px -20px rgba(43,23,16,.35);
+  display:flex; flex-direction:column; min-height:780px;
+}
+.device[data-mode="desktop"]{max-width:1560px; border-radius:16px; flex-direction:row; min-height:860px}
+
+.app-body{flex:1; display:flex; flex-direction:column; min-width:0}
+.device[data-mode="desktop"] .app-body{flex-direction:row}
+
+/* status bar (phone chrome, hidden on desktop) */
+.statusbar{display:flex; justify-content:space-between; padding:14px 20px 0; font-weight:700; font-size:.8rem}
+.device[data-mode="desktop"] .statusbar{display:none}
+
+/* ---- nav ---- */
+nav.tabbar{
+  display:flex; border-top:1px solid var(--border); background:var(--card);
+}
+.device[data-mode="desktop"] nav.tabbar{
+  flex-direction:column; border-top:none; border-right:1px solid var(--border);
+  width:150px; flex:none; align-self:stretch; padding:24px 0; gap:2px;
+}
+nav.tabbar button{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:10px 4px 14px; background:none; border:none; cursor:pointer; color:var(--muted); font-weight:600; font-size:.72rem;
+}
+.device[data-mode="desktop"] nav.tabbar button{
+  flex:none; flex-direction:row; justify-content:flex-start; gap:10px; padding:12px 24px; font-size:.85rem;
+}
+nav.tabbar button[aria-current="page"]{color:var(--amber-d)}
+nav.tabbar button svg{width:20px; height:20px}
+nav.tabbar button[disabled]{opacity:.4; cursor:not-allowed}
+
+/* ---- screens ---- */
+.screens{flex:1; min-width:0; padding:18px 20px 90px; overflow-y:auto}
+.device[data-mode="desktop"] .screens{padding:38px 48px}
+.screen{display:none}
+.screen.is-active{display:block; animation:fade .18s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){.screen.is-active{animation:none}}
+
+.eyebrow{font-size:.82rem; color:var(--muted); margin:2px 0 14px}
+h2.title{font-size:1.5rem; font-weight:700}
+.device[data-mode="desktop"] h2.title{font-size:1.75rem}
+.back-row{display:flex; align-items:center; gap:10px; margin-bottom:2px}
+.back-btn{background:none; border:none; color:var(--ink); font-size:1.3rem; cursor:pointer; line-height:1; padding:4px}
+
+.desktop-grid{display:block}
+.device[data-mode="desktop"] .desktop-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:start}
+
+/* card */
+.card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px}
+.card + .card{margin-top:16px}
+
+/* stepper */
+.stepper{display:flex; align-items:center; justify-content:center; gap:0; margin:18px 0 10px}
+.step{display:flex; flex-direction:column; align-items:center; gap:6px; width:92px}
+.step-circle{
+  width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:2px solid var(--border); background:var(--card); color:var(--muted);
+}
+.step.is-done .step-circle, .step.is-active .step-circle{border-color:var(--amber); color:var(--amber-d)}
+.step.is-active .step-circle{background:var(--amber-bg); border-width:2.5px}
+.step-label{font-size:.78rem; font-weight:600; color:var(--muted); text-align:center}
+.step.is-active .step-label{color:var(--amber-d)}
+.step.is-done .step-label{color:var(--ink)}
+.step-line{height:3px; width:48px; background:var(--border); margin-top:-32px}
+.step-line.is-filled{background:var(--amber)}
+
+/* chips */
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0}
+.chip{border:1.5px solid var(--border); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 14px; font-size:.82rem; font-weight:600; cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--amber); border-color:var(--amber); color:#2B1710}
+
+/* dish items */
+.dish-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
+.device[data-mode="desktop"] .dish-grid{grid-template-columns:repeat(3,1fr); gap:24px}
+/* on the 2-col mobile layout, a lone 3rd preview card spans the full row instead of leaving an empty, cropped-looking slot */
+#inicio-dish-preview.dish-grid > .dish-card:nth-child(3):last-child{grid-column:1 / -1}
+.device[data-mode="desktop"] #inicio-dish-preview.dish-grid > .dish-card:nth-child(3):last-child{grid-column:auto}
+.dish-list .dish{display:flex; gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid var(--border)}
+.dish-list .dish:last-child{border-bottom:none}
+.thumb{
+  width:64px; height:64px; border-radius:12px; background:var(--amber-bg); flex:none;
+  display:flex; align-items:center; justify-content:center; color:var(--amber-d); overflow:hidden;
+}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.dish-card .thumb{width:100%; height:140px; border-radius:14px 14px 0 0}
+.device[data-mode="desktop"] .dish-card .thumb{height:190px}
+.dish-card{border:1px solid var(--border); border-radius:16px; overflow:hidden; background:var(--card); display:flex; flex-direction:column}
+.dish-card .dish-info{padding:14px 16px 16px; display:flex; flex-direction:column; gap:4px}
+.device[data-mode="desktop"] .dish-card .dish-info{padding:18px 20px 20px}
+.dish-name{font-weight:700; font-size:1.05rem}
+.device[data-mode="desktop"] .dish-name{font-size:1.15rem}
+.tag{font-size:.82rem; font-weight:700; color:var(--sage)}
+.price-row{display:flex; justify-content:space-between; align-items:center; margin-top:6px}
+.price{font-weight:800; font-size:1.05rem}
+.add-btn{
+  width:48px; height:48px; border-radius:50%; background:var(--amber); color:#2B1710;
+  border:2px solid #2B1710; box-shadow:0 2px 8px rgba(0,0,0,.35);
+  font-size:1.6rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.add-btn:hover, .add-btn:focus-visible{transform:scale(1.06); outline:3px solid #fff; outline-offset:2px}
+.dish-list .dish-info{flex:1; min-width:0}
+
+
+/* ---- Alpha 1 additions ---- */
+.dish-card{min-width:0}
+.dish-card .dish-info{flex:1}
+.dish-card .price-row{margin-top:auto; padding-top:8px}
+.price-row{gap:8px}
+.device[data-mode="desktop"] .dish-grid{grid-template-columns:repeat(auto-fill, minmax(220px, 1fr))}
+.device[data-mode="desktop"] #screen-inicio .desktop-grid{grid-template-columns:1fr; gap:6px}
+.device[data-mode="desktop"] #screen-inicio .desktop-grid > div:last-child .btn{width:auto; padding:12px 28px}
+
+/* splash: chicken silhouette on open */
+#splash{
+  position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  background:var(--bg); color:var(--ink); transition:opacity .45s ease, visibility .45s;
+}
+#splash.is-hidden{opacity:0; visibility:hidden; pointer-events:none}
+#splash svg{width:132px; height:132px; color:var(--amber); opacity:.9; animation:splash-pulse 1.6s ease-in-out infinite}
+#splash .splash-name{font-family:var(--font-display); font-size:1.9rem; font-weight:700}
+#splash .splash-sub{font-size:.88rem; color:var(--muted); margin-top:-8px}
+@keyframes splash-pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){#splash svg{animation:none} #splash{transition:none}}
+
+/* payment method */
+.pay-options{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+.pay-opt{
+  flex:1 1 130px; border:1.5px solid var(--border); background:var(--card); color:var(--ink); border-radius:12px;
+  padding:10px 12px; font-weight:700; font-size:.85rem; cursor:pointer; text-align:center;
+}
+.pay-opt[aria-checked="true"]{border-color:var(--amber); background:var(--amber-bg)}
+.pay-saved{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; font-weight:600; flex-wrap:wrap}
+.pay-saved .acts{display:flex; gap:12px}
+.pay-form{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.pay-form label{display:flex; flex-direction:column; gap:4px; font-size:.8rem; font-weight:700; color:var(--muted); min-width:0}
+.pay-form label.full{grid-column:1 / -1}
+.pay-form input, .pay-form select{
+  font:inherit; font-size:.95rem; color:var(--ink); background:var(--bg); border:1.5px solid var(--border);
+  border-radius:10px; padding:10px 12px; width:100%; box-sizing:border-box; min-width:0;
+}
+.pay-form input[aria-invalid="true"]{border-color:var(--tomato); background:var(--tomato-bg)}
+.pay-form .form-actions{grid-column:1 / -1; display:flex; gap:10px; flex-wrap:wrap}
+.pay-form .form-actions .btn{width:auto; padding:10px 20px; font-size:.95rem}
+
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px;
+  padding:16px 24px; font-weight:700; font-size:1.05rem; cursor:pointer; border:1.5px solid transparent; width:100%;
+}
+.btn-primary{background:var(--amber); color:#2B1710}
+.btn-primary:disabled{opacity:.5; cursor:not-allowed}
+.btn-secondary{background:var(--card); border-color:var(--ink); color:var(--ink)}
+.btn-ghost{background:none; color:var(--amber-d); text-decoration:underline; width:auto; padding:6px}
+.spinner{width:16px; height:16px; border-radius:50%; border:2.5px solid rgba(43,23,16,.3); border-top-color:#2B1710; animation:spin .7s linear infinite}
+@media (prefers-reduced-motion: reduce){.spinner{animation:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* banners / messages */
+.banner{display:flex; gap:10px; align-items:flex-start; padding:14px; border-radius:14px; font-size:.85rem; margin:14px 0}
+.banner-success{background:var(--sage-bg); color:var(--sage)}
+.banner-error{background:var(--tomato-bg); color:var(--tomato)}
+.banner-info{background:var(--amber-bg); color:var(--amber-d)}
+.banner b{display:block; margin-bottom:2px}
+.banner svg{flex:none; margin-top:1px}
+
+.empty-state{text-align:center; padding:50px 10px}
+.empty-state .thumb{margin:0 auto 14px; width:72px; height:72px}
+
+.row{display:flex; justify-content:space-between; font-size:.9rem; padding:6px 0}
+.row.total{font-weight:800; border-top:1px solid var(--border); margin-top:6px; padding-top:12px; font-size:1rem}
+.field-note{font-size:.78rem; color:var(--muted); margin-top:10px}
+.field-error{color:var(--tomato); font-weight:700}
+.name-fields input[aria-invalid="true"]{border-color:var(--tomato); background:var(--tomato-bg)}
+
+.sr-announce{font-size:.78rem; color:var(--muted)}
+
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:24px; background:var(--ink); color:var(--bg);
+  padding:12px 20px; border-radius:999px; font-size:.85rem; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.25);
+  opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:50;
+}
+.toast.is-shown{opacity:1; transform:translateX(-50%) translateY(-6px)}
+
+/* photo lightbox */
+.lightbox{
+  position:fixed; inset:0; background:rgba(20,12,8,.86); display:flex; align-items:center; justify-content:center;
+  padding:24px; z-index:60; opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.lightbox.is-open{opacity:1; pointer-events:auto}
+.lightbox-card{max-width:min(480px,92vw); width:100%; background:var(--card); border-radius:20px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.lightbox-card img{width:100%; display:block; aspect-ratio:4/3; object-fit:cover}
+.lightbox-body{padding:16px 18px 20px}
+.lightbox-close{
+  position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:50%; border:none;
+  background:rgba(20,12,8,.65); color:#fff; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.thumb{cursor:zoom-in}
+.thumb:focus-visible{outline:3px solid var(--amber-d); outline-offset:2px}
+
+.checkbox-row{display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--muted); margin-top:10px}
+
+/* name fields */
+.name-fields{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap}
+.name-fields label{flex:1 1 120px; min-width:0; display:flex; flex-direction:column; gap:5px; font-size:.8rem; font-weight:700; color:var(--muted)}
+.name-fields input{
+  width:100%; box-sizing:border-box; min-width:0;
+  font:inherit; font-size:.95rem; font-weight:600; color:var(--ink); background:var(--card);
+  border:1.5px solid var(--border); border-radius:10px; padding:10px 12px;
+}
+.name-fields input:focus-visible{outline:3px solid var(--amber-d); outline-offset:1px}
+
+/* favorite star on dish card */
+.thumb{position:relative}
+.fav-btn{
+  position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:50%; border:none;
+  background:rgba(43,23,16,.55); color:#FFD98C; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  backdrop-filter:blur(2px);
+}
+.fav-btn[aria-pressed="true"]{background:rgba(43,23,16,.75)}
+
+/* per-dish note in the cart */
+.cart-row-note{display:flex; flex-direction:column; gap:6px; padding:10px 0; border-bottom:1px solid var(--border)}
+.cart-row-note:last-child{border-bottom:none}
+.cart-row-note .row-main{display:flex; justify-content:space-between; align-items:center; font-size:.9rem; gap:10px}
+.cart-row-note .row-main .row-label{flex:1; min-width:0}
+.remove-btn{
+  flex:none; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--tomato); background:var(--tomato-bg);
+  color:var(--tomato); font-size:1rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.remove-btn:hover, .remove-btn:focus-visible{outline:2px solid var(--tomato); outline-offset:1px}
+.note-input{
+  font:inherit; font-size:.8rem; border:1px solid var(--border); border-radius:8px; padding:7px 10px;
+  background:var(--bg); color:var(--ink);
+}
+.note-input:focus-visible{outline:3px solid var(--amber-d); outline-offset:1px}
+
+/* cuenta screen: favorites & history rows */
+.fav-row{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:.9rem}
+.fav-row:last-child{border-bottom:none}
+.hist-item{padding:10px 0; border-bottom:1px solid var(--border)}
+.hist-item:last-child{border-bottom:none}
+.hist-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+
+/* prep-time progress bar */
+.progress-track{
+  height:10px; border-radius:999px; background:var(--amber-bg); margin:16px auto 0; max-width:320px; overflow:hidden;
+}
+.progress-fill{height:100%; width:0%; background:var(--amber); border-radius:999px; transition:width 1s linear}
+
+/* ready modal */
+.ready-modal{
+  position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+  background:rgba(43,23,16,.55); padding:20px;
+  padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px));
+}
+.ready-modal-card{
+  background:var(--card); border-radius:22px; padding:32px 28px; max-width:360px; width:100%;
+  text-align:center; box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  animation:ready-pop .35s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes ready-pop{from{opacity:0; transform:scale(.85) translateY(10px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){.ready-modal-card{animation:none}}
+.ready-modal-icon{
+  width:64px; height:64px; margin:0 auto 14px; border-radius:50%; background:var(--sage-bg); color:var(--sage);
+  display:flex; align-items:center; justify-content:center;
+}
+.ready-modal-card h2{font-size:1.2rem; line-height:1.3; margin-bottom:8px}
+.ready-modal-card p{color:var(--muted); font-size:.9rem; margin:0 0 18px}
+.ready-modal-card .btn{margin-top:4px}
+[hidden]{display:none !important}
+
+/* ---- Alpha 2: softer motion, bubble, sounds ---- */
+@media (prefers-reduced-motion: no-preference){
+  .screen.is-active{animation:screen-in .34s cubic-bezier(.22,.9,.3,1)}
+  @keyframes screen-in{from{opacity:0; transform:translateY(10px) scale(.992)} to{opacity:1; transform:none}}
+  .stagger .dish-card{animation:card-in .5s cubic-bezier(.22,.9,.3,1) both}
+  .stagger .dish-card:nth-child(2){animation-delay:.06s} .stagger .dish-card:nth-child(3){animation-delay:.12s}
+  .stagger .dish-card:nth-child(4){animation-delay:.18s} .stagger .dish-card:nth-child(5){animation-delay:.24s}
+  .stagger .dish-card:nth-child(n+6){animation-delay:.3s}
+  @keyframes card-in{from{opacity:0; transform:translateY(16px) scale(.97)} to{opacity:1; transform:none}}
+  .add-btn.pop{animation:add-pop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes add-pop{0%{transform:scale(1)} 35%{transform:scale(1.35) rotate(-8deg)} 70%{transform:scale(.92)} 100%{transform:scale(1)}}
+  .fav-btn.pop{animation:add-pop .5s cubic-bezier(.2,1.6,.4,1)}
+  .dish-card .thumb img{transition:transform .5s cubic-bezier(.22,.9,.3,1)}
+  .dish-card:hover .thumb img{transform:scale(1.06)}
+  .lightbox-card{transform:scale(.86) translateY(14px); transition:transform .34s cubic-bezier(.2,1.35,.4,1)}
+  .lightbox.is-open .lightbox-card{transform:none}
+  .toast{transition:opacity .3s, transform .4s cubic-bezier(.2,1.4,.4,1)}
+  .dish-card{transition:transform .25s cubic-bezier(.22,.9,.3,1), box-shadow .25s}
+  .dish-card:hover{transform:translateY(-3px); box-shadow:0 14px 28px -16px rgba(43,23,16,.45)}
+  .chip, .btn, .pay-opt, .seg button, nav.tabbar button{transition:transform .15s, background-color .2s, border-color .2s, color .2s}
+  .btn:active, .chip:active, .pay-opt:active{transform:scale(.96)}
+  .remove-btn{transition:transform .15s} .remove-btn:hover{transform:rotate(90deg) scale(1.08)}
+  .ready-modal-icon{animation:ready-bounce 1.2s ease-in-out infinite}
+  @keyframes ready-bounce{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}}
+  .bubble-float{animation:bubble-float 3.4s ease-in-out infinite}
+  @keyframes bubble-float{0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-5px) rotate(2deg)}}
+  #bubble-wrap.bump #bubble{animation:bubble-bump .55s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes bubble-bump{0%{transform:scale(1)} 40%{transform:scale(1.28)} 100%{transform:scale(1)}}
+  #bubble-wrap.is-in{animation:bubble-in .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes bubble-in{from{opacity:0; transform:scale(.3)} to{opacity:1; transform:none}}
+  .bubble-panel{animation:panel-in .26s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes panel-in{from{opacity:0; transform:scale(.88) translateY(8px)} to{opacity:1; transform:none}}
+  .bubble.ready .bubble-face, #bubble.ready .bubble-face{animation:ready-bounce 1s ease-in-out infinite}
+}
+.dish-card .thumb:not(.is-loaded){
+  background:linear-gradient(100deg, var(--amber-bg) 30%, rgba(255,255,255,.5) 50%, var(--amber-bg) 70%); background-size:220% 100%;
+}
+@media (prefers-reduced-motion: no-preference){ .dish-card .thumb:not(.is-loaded){animation:shimmer 1.3s linear infinite} @keyframes shimmer{to{background-position:-220% 0}} }
+
+/* big order number */
+.order-code-card{
+  text-align:center; border:2px dashed var(--amber); background:var(--amber-bg); border-radius:18px; padding:14px 12px; margin-bottom:14px;
+}
+.order-code-card .oc-label{font-size:.78rem; font-weight:700; color:var(--amber-d); letter-spacing:.06em; text-transform:uppercase}
+.order-code-card .oc-num{font-family:var(--font-display); font-size:3rem; font-weight:700; line-height:1.05; color:var(--ink); margin:2px 0}
+.order-code-card .oc-hint{font-size:.82rem; color:var(--muted)}
+.order-num-big{font-family:var(--font-display); font-size:2.4rem; font-weight:700; margin:4px 0 0}
+
+/* empty states */
+.empty-mini{text-align:center; padding:6px 0 4px}
+.empty-mini svg{width:76px; height:76px; margin-bottom:4px}
+.empty-mini p{margin:0}
+
+/* history reorder */
+.hist-actions{display:flex; justify-content:space-between; align-items:center; margin-top:6px}
+.reorder-btn{
+  border:1.5px solid var(--amber); background:var(--amber-bg); color:var(--ink); border-radius:999px; padding:6px 14px;
+  font:inherit; font-size:.82rem; font-weight:700; cursor:pointer;
+}
+.reorder-btn:hover, .reorder-btn:focus-visible{background:var(--amber)}
+
+/* floating bubble (like the old chat heads) */
+#bubble-wrap{position:fixed; z-index:70; left:0; top:0; width:62px; height:62px; touch-action:none; user-select:none; -webkit-user-select:none}
+#bubble{
+  position:relative; width:62px; height:62px; border-radius:50%; border:none; padding:0; cursor:grab; touch-action:none;
+  background:radial-gradient(circle at 30% 24%, #FFE2B4, var(--amber) 52%, #D98511);
+  box-shadow:0 10px 24px -6px rgba(43,23,16,.55), inset 0 -4px 8px rgba(120,60,0,.25), inset 0 3px 6px rgba(255,255,255,.5);
+  color:#2B1710; display:block;
+}
+#bubble:active{cursor:grabbing}
+#bubble:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.bubble-float{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:50%}
+.bubble-ring{position:absolute; inset:-3px; width:68px; height:68px; transform:rotate(-90deg); pointer-events:none}
+.bubble-ring circle{fill:none; stroke-width:3.5; stroke-linecap:round}
+.bubble-ring .trk{stroke:rgba(43,23,16,.18)}
+.bubble-ring .fill{stroke:#2B1710; stroke-dasharray:175.9; stroke-dashoffset:175.9; transition:stroke-dashoffset .9s linear}
+.bubble-face{position:relative; font-weight:800; font-size:.82rem; display:flex; align-items:center; justify-content:center; pointer-events:none}
+.bubble-face svg{width:28px; height:28px}
+.bubble-badge{
+  position:absolute; top:-4px; right:-4px; min-width:22px; height:22px; border-radius:999px; background:var(--tomato); color:#fff;
+  font-size:.74rem; font-weight:800; display:flex; align-items:center; justify-content:center; padding:0 5px; border:2px solid var(--card);
+}
+#bubble.ready{background:radial-gradient(circle at 30% 24%, #D7F0C2, #6FB04A 55%, #3F7E26); color:#fff}
+.bubble-panel{
+  position:absolute; width:min(300px, calc(100vw - 24px)); background:var(--card); color:var(--ink); border:1px solid var(--border);
+  border-radius:20px; padding:14px 16px 16px; box-shadow:0 22px 44px -12px rgba(43,23,16,.5); z-index:2;
+}
+.bubble-panel[hidden]{display:none}
+.bp-sec + .bp-sec{margin-top:14px; padding-top:12px; border-top:1px dashed var(--border)}
+.bp-head{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.bp-chip{font-size:.72rem; font-weight:800; background:var(--amber-bg); color:var(--amber-d); border-radius:999px; padding:3px 10px}
+.bp-chip.ready{background:var(--sage-bg); color:var(--sage)}
+.bp-line{font-size:.85rem; color:var(--muted); margin:6px 0 0}
+.bp-row{display:flex; justify-content:space-between; gap:8px; font-size:.86rem; margin-top:4px}
+.bp-btns{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+.bp-btns .btn{width:auto; flex:1 1 110px; padding:10px 14px; font-size:.9rem}
+.bubble-panel .progress-track{margin:10px 0 0; max-width:none}
+
+/* sound picker */
+.seg .snd{font-size:1rem; padding:5px 10px}
+
+/* ---- Alpha 3: side panel, search, allergens, rating, kitchen ---- */
+.side-only{display:none}
+.device[data-mode="desktop"] #screen-inicio .desktop-grid{grid-template-columns:minmax(0,1fr) 340px; gap:28px; align-items:start}
+.device[data-mode="desktop"] #screen-inicio .desktop-grid > div:nth-child(1){order:2}
+.device[data-mode="desktop"] #screen-inicio .desktop-grid > div:nth-child(2){order:1}
+.device[data-mode="desktop"] .side-only{display:block}
+.device[data-mode="desktop"] #screen-inicio .desktop-grid > div:nth-child(2) > div:first-child{margin-top:0}
+.side-card{margin-top:14px}
+.side-card .sc-title{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px}
+.side-row{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.88rem; padding:5px 0}
+.side-row .add-mini{
+  width:30px; height:30px; border-radius:50%; border:2px solid #2B1710; background:var(--amber); color:#2B1710; font-weight:900; cursor:pointer; line-height:1;
+}
+.side-order-num{font-family:var(--font-display); font-size:2rem; font-weight:700; line-height:1.1}
+
+/* search + allergens */
+.search-wrap{position:relative; margin-top:12px}
+.search-wrap input{
+  width:100%; box-sizing:border-box; font:inherit; font-size:.95rem; color:var(--ink); background:var(--card);
+  border:1.5px solid var(--border); border-radius:999px; padding:12px 16px 12px 42px;
+}
+.search-wrap svg{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted); pointer-events:none}
+.allergen-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 14px}
+.allergen-row .lbl{font-size:.8rem; font-weight:700; color:var(--muted)}
+.chip.avoid[aria-pressed="true"]{background:var(--tomato-bg); border-color:var(--tomato); color:var(--tomato)}
+.allergen-note{font-size:.76rem; color:var(--tomato); font-weight:700}
+
+/* rating */
+.stars{display:flex; gap:6px; margin:10px 0}
+.star-btn{
+  background:none; border:none; font-size:2rem; line-height:1; cursor:pointer; color:var(--border); padding:2px 4px; transition:transform .15s, color .15s;
+}
+.star-btn.on{color:var(--amber)}
+.star-btn:hover{transform:scale(1.2)}
+.rate-text{
+  width:100%; box-sizing:border-box; font:inherit; font-size:.9rem; color:var(--ink); background:var(--bg); border:1.5px solid var(--border);
+  border-radius:12px; padding:10px 12px; min-height:64px; resize:vertical;
+}
+.hist-stars{color:var(--amber-d); font-size:.9rem; letter-spacing:1px}
+
+/* kitchen */
+.k-order{border:2px solid var(--border); border-radius:18px; padding:16px; background:var(--card)}
+.k-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap}
+.k-num{font-family:var(--font-display); font-size:2.6rem; font-weight:700; line-height:1}
+.k-items{margin:12px 0; padding:0; list-style:none}
+.k-items li{padding:8px 0; border-bottom:1px dashed var(--border); font-size:1rem}
+.k-items li:last-child{border-bottom:none}
+.k-note{display:inline-block; margin-left:6px; background:var(--amber-bg); color:var(--amber-d); border-radius:8px; padding:2px 8px; font-size:.8rem; font-weight:700}
+.k-btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+.k-btns .btn{width:auto; flex:1 1 160px; padding:14px 18px; font-size:1rem}
+.k-pill{font-size:.78rem; font-weight:800; border-radius:999px; padding:4px 12px; background:var(--amber-bg); color:var(--amber-d)}
+.k-pill.ready{background:var(--sage-bg); color:var(--sage)}
+>>>>>>> parent of d7ba994 (AUtomatico scan de uso)
 </style>
 </head>
 <body>
@@ -210,12 +682,25 @@ body {
   <div class="inicio-btn" onclick="goTo(1)">EMPEZAR ›</div>
   <div class="slide-num">01 / 11</div>
 </div>
+<<<<<<< HEAD
 <div class="slide bg-left" id="s2">
   <div class="label" style="margin-bottom:14px">El problema</div>
   <div class="insp-grid">
     <div class="card">
       <div class="insp-quote">"Uno hace la fila sin saber qué hay, paga todo, y después toca esperar sin saber cuánto falta."</div>
       <div class="insp-source">Hallazgo real · entrevista de usuario, Actividad 3</div>
+=======
+
+<div class="toolbar">
+  <div>
+    <h1>NutriTurno <span style="font-size:.7rem; font-weight:700; color:var(--amber-d); border:1.5px solid var(--border); border-radius:999px; padding:2px 8px; vertical-align:middle">Alpha 1</span></h1>
+    <p data-i18n="tagline">Pide tu almuerzo sin hacer fila · Cafetería Piso 1</p>
+  </div>
+  <div class="toolbar-group">
+    <div class="seg" role="group" aria-label="Tamaño de pantalla">
+      <button id="btn-mobile" aria-pressed="true" onclick="setDevice('mobile')">📱 <span data-i18n="size_mobile">Móvil</span></button>
+      <button id="btn-desktop" aria-pressed="false" onclick="setDevice('desktop')">🖥️ <span data-i18n="size_desktop">Escritorio</span></button>
+>>>>>>> parent of d7ba994 (AUtomatico scan de uso)
     </div>
     <div>
       <div class="emoji-row">🕐 🚶 😟</div>
@@ -350,6 +835,7 @@ function goTo(n){
   current=(n+total)%total;
   sl[current].classList.add('active'); dt[current].classList.add('on'); showNotes();
 }
+<<<<<<< HEAD
 document.addEventListener('keydown', e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') goTo(current+1);
   if(e.key==='ArrowLeft'||e.key==='ArrowUp') goTo(current-1);
@@ -361,3 +847,1302 @@ showNotes();
 </script>
 </body>
 </html>
+=======
+const FILTERS = [
+  {id:'todos', key:'filter_todos'},
+  {id:'sin-gluten', key:'filter_singluten'},
+  {id:'vegetariano', key:'filter_vegetariano'},
+  {id:'bajo-sodio', key:'filter_bajosodio'},
+  {id:'postre', key:'filter_postre'},
+  {id:'favoritos', key:'filter_favoritos'},
+];
+
+/* ---- English names/tags for dishes (DISHES itself, with the embedded photos, stays untouched) ---- */
+const DISH_I18N = {
+  pollo:     {name:'Roast chicken',      tag:'Gluten-free'},
+  bowl:      {name:'Veggie bowl',        tag:'Vegetarian'},
+  sopa:      {name:'Soup of the day',    tag:'Low sodium'},
+  arroz:     {name:'Chicken rice',       tag:''},
+  ensalada:  {name:'Caesar salad',       tag:'Vegetarian'},
+  tiramisu:  {name:'Tiramisu',           tag:'Dessert'},
+  chocolate: {name:'Chocolate cake',     tag:'Dessert'},
+  helado:    {name:'Artisan ice cream',  tag:'Dessert'},
+};
+function dishName(d){ return (lang==='en' && DISH_I18N[d.id]) ? DISH_I18N[d.id].name : d.name; }
+function dishTag(d){ return (lang==='en' && DISH_I18N[d.id]) ? DISH_I18N[d.id].tag : d.tag; }
+
+/* ---- local storage helpers (per-viewer only; never assume it persists) ---- */
+function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function safeSet(k,v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+/* ---- i18n ---- */
+let lang = safeGet('nutriturno_lang') || 'es';
+const STR = {
+  es: {
+    size_mobile:'Móvil', size_desktop:'Escritorio',
+    simerr:'Simular error de pago (demo)',
+    prep_label_short:'Tiempo prep.', seg:'seg', queue_label_short:'Fila',
+    accelerate:'⏩ Adelantar a "Listo" (demo)',
+    nav_menu:'Menú', nav_pedidos:'Pedidos', nav_cuenta:'Cuenta', nav_soporte:'Soporte',
+    greeting:'Hola,',
+    no_order:'Aún no tienes un pedido activo hoy. Mira el menú y arma el tuyo.',
+    menu_today:'Menú de hoy', see_all:'Ver todo ›', see_full_menu:'Ver menú completo ›',
+    back_inicio:'Volver a Inicio', back_menu:'Volver al menú',
+    no_match:'No hay platos que combinen esos filtros. Prueba quitando uno.',
+    photo_of: name => `Foto de ${name}`,
+    add_to_cart: name => `Agregar ${name} al pedido`,
+    in_cart: n => `, ${n} en el carrito`,
+    added: name => `${name} agregado`,
+    added_announce: name => `${name} agregado al pedido`,
+    fav_add: name => `${name} agregado a favoritos`,
+    fav_remove: name => `${name} quitado de favoritos`,
+    zoom_photo: name => `Ver foto de ${name} en grande`,
+    remove_item: name => `Quitar ${name} del pedido`,
+    removed: name => `${name} quitado del pedido`,
+    removed_announce: name => `${name} quitado del pedido`,
+    confirm_title:'Confirmar pedido', confirm_sub:'Revisa tu pedido antes de pagar',
+    your_data:'Tus datos', label_nombre:'Nombre', label_apellido:'Apellido',
+    data_note:'Con esto te saludamos y así te avisamos cuando tu pedido esté listo.',
+    your_order:'Tu pedido', empty_cart:'Tu pedido está vacío.', total:'Total',
+    pickup_info:'Recoger en Cafetería Piso 1 · listo en 15-20 min',
+    tagline:'Pide tu almuerzo sin hacer fila · Cafetería Piso 1',
+    kitchen:'Cocina', kitchen_title:'Cocina', kitchen_sub:'Vista del personal: pedidos recibidos en este navegador',
+    k_none:'No hay pedidos nuevos.', k_none_hint:'Cuando un cliente pague, el pedido aparecerá aquí.', k_start:'Empezar a preparar', k_ready:'Marcar como listo', k_cancel:'Cancelar pedido',
+    k_status_new:'Nuevo', k_status_prep:'Preparando', k_status_ready:'Listo', k_since: m => m < 1 ? 'Recibido hace menos de 1 min' : `Recibido hace ${m} min`, k_eta: t => `Tiempo estimado restante: ${t}`,
+    k_customer:'Cliente', k_payment:'Pago', k_recent:'Pedidos anteriores', k_cancelled:'La cocina canceló tu pedido.',
+    search_ph:'Buscar platos…', avoid_lbl:'Evitar:', allergen_note: l => `Contiene: ${l}`,
+    al_gluten:'Gluten', al_lacteos:'Lácteos', al_huevo:'Huevo', al_soya:'Soya', al_demo:'Información de alérgenos de ejemplo para el prototipo; confirma con la cafetería.',
+    pickup_title:'¿Ya tienes tu pedido?', pickup_hint:'Confírmalo para cerrar el pedido y contarnos cómo estuvo.', got_it:'Ya lo recogí',
+    rate_title:'¿Cómo estuvo tu pedido?', rate_ph:'Cuéntanos más (opcional)', rate_fav:'Guardar estos platos en favoritos si me gustaron (4 o 5 estrellas)', rate_send:'Enviar', rate_skip:'Omitir',
+    rate_pick:'Elige de 1 a 5 estrellas.', rate_thanks:'¡Gracias por tu opinión!', rate_thanks_fav:'¡Gracias! Guardamos tus platos en favoritos.', star_n: n => n === 1 ? '1 estrella' : `${n} estrellas`, your_rating:'Tu calificación',
+    side_order:'Tu pedido', side_cart:'En tu carrito', side_favs:'Tus favoritos', side_favs_empty:'Marca la estrella de un plato para verlo aquí.', side_view:'Ver pedido', side_pay:'Ir a pagar', side_total:'Total',
+    sound_label:'Sonido', snd_pop:'Burbuja', snd_marimba:'Marimba', snd_candy:'Dulce', snd_off:'Silencio',
+    order_number_title:'Tu número de pedido', order_number_hint:'Dilo en caja cuando vayas a recoger',
+    reorder:'↻ Pedir de nuevo', reordered: n => n === 1 ? 'Agregamos 1 plato a tu pedido' : `Agregamos ${n} platos a tu pedido`, reorder_none:'Esos platos ya no están en el menú de hoy.',
+    bubble_aria:'Mi pedido: abrir resumen', bubble_panel:'Resumen de tu pedido', bp_order:'Pedido', bp_cart_title:'Tu pedido en construcción',
+    bp_go_pay:'Ir a pagar', bp_keep:'Seguir eligiendo', bp_view_order:'Ver mi pedido', bp_ready:'¡Listo para recoger!', bp_in: t => `Listo en ${t}`,
+    bp_more: n => `y ${n} más…`, bp_items: n => n === 1 ? '1 plato' : `${n} platos`,
+    acc_add_card:'Agregar tarjeta', acc_saved_hint:'Esta tarjeta se usará para tus próximos pedidos.',
+    pickup_est: m => `Recoger en Cafetería Piso 1 · listo en ~${m} min según tu pedido`,
+    pay_card:'Tarjeta crédito / débito', pay_cash:'Efectivo al recoger', credit:'Crédito', debit:'Débito',
+    card_type:'Tipo de tarjeta', card_number:'Número de tarjeta', card_holder:'Nombre en la tarjeta', card_exp:'Vence (MM/AA)', card_cvv:'CVV',
+    card_privacy:'Guardamos solo el tipo, los últimos 4 dígitos y el vencimiento en este dispositivo. Nunca el número completo ni el CVV.',
+    save_card:'Guardar tarjeta', cancel:'Cancelar', remove_card:'Quitar', add_card:'Agregar tarjeta', no_card:'Sin tarjeta guardada',
+    cash_note:'Pagarás en caja al recoger tu pedido en la Cafetería Piso 1.',
+    card_saved:'Tarjeta guardada', card_removed:'Tarjeta quitada',
+    err_number:'El número de tarjeta debe tener entre 13 y 19 dígitos.', err_holder:'Escribe el nombre como aparece en la tarjeta.',
+    err_exp:'Revisa el vencimiento: usa MM/AA y una fecha que no haya pasado.', err_cvv:'El CVV debe tener 3 dígitos (4 en American Express).',
+    need_method:'Agrega una tarjeta o elige pagar en efectivo para continuar.',
+    pay_with: (b,t,l4) => `${b} ${t} •••• ${l4}`, pay_cash_label:'Efectivo al recoger', pay_row:'Pago',
+    confirming:'Confirmando pedido…', confirming_announce:'Confirmando tu pedido, un momento.',
+    eta_title: m => `(${m}) NutriTurno`,
+    payment_method:'Método de pago', card:'Tarjeta •••• 4821', change:'Cambiar',
+    name_error:'Escribe tu nombre y apellido para poder avisarte cuando tu pedido esté listo.',
+    change_unavailable:'Cambiar método de pago no está disponible en este prototipo.',
+    need_dish:'Agrega al menos un plato antes de continuar.',
+    pay:'Pagar', processing:'Procesando pago…', processing_announce:'Procesando el pago, un momento.',
+    pay_error:'No pudimos procesar el pago. Verifica tu tarjeta e intenta de nuevo.',
+    pay_error_announce:'El pago no se pudo procesar. Verifica tu método de pago.',
+    track_note:'Podrás seguir el estado desde Pedidos',
+    note_placeholder:'Nota (ej. sin cebolla)',
+    status_title:'Estado del pedido', order_hash:'Pedido #',
+    no_active:'No tienes un pedido activo', go_see_menu:'Ve al menú y arma tu pedido para verlo aquí.',
+    see_menu:'Ver menú',
+    stage_received:'Recibido', stage_prep:'En preparación', stage_ready:'Listo',
+    msg_received:'Recibimos tu pedido', msg_prep:'Tu pedido se está preparando', msg_ready:'¡Tu pedido está listo para recoger!',
+    ready_in: s => 'Listo en ' + s,
+    pickup_now:'Recógelo en Cafetería Piso 1',
+    queue_ahead: n => n===1 ? 'Hay 1 persona antes que tú en la fila' : `Hay ${n} personas antes que tú en la fila`,
+    notif_on:'Notificación activada: te avisamos cuando esté listo.',
+    order_detail:'Detalle del pedido', cancel_order:'Cancelar pedido',
+    order_cancelled:'Pedido cancelado',
+    sim_on:'Simulación de error de pago activada', sim_off:'Simulación de error de pago desactivada',
+    order_confirmed:'Pago confirmado. Tu pedido fue recibido.',
+    no_active_order:'No hay un pedido en preparación',
+    accelerating:'Adelantando el tiempo de preparación.',
+    time_updated:'Tiempo de preparación actualizado.',
+    queue_updated:'Fila actualizada.',
+    ready_title:'¡TU PEDIDO ESTÁ LISTO PARA COMER!',
+    ready_sub: name => `${name}, recógelo en Cafetería Piso 1. Suena hasta que confirmes aquí abajo.`,
+    ready_announce: name => `¡Tu pedido está listo para comer, ${name}!`,
+    ready_ok:'OK, ¡gracias!', notif_confirmed:'Notificación confirmada.',
+    cuenta_title:'Tu cuenta', cuenta_sub:'Datos guardados solo en este dispositivo',
+    cuenta_datos:'Tus datos', cuenta_save:'Guardar',
+    cuenta_fav:'★ Favoritos', cuenta_fav_empty:'Toca la estrella de un plato en el menú para guardarlo aquí.',
+    cuenta_hist:'Historial de pedidos', cuenta_hist_empty:'Todavía no has hecho ningún pedido.',
+    cuenta_clear:'Vaciar historial',
+    filter_todos:'Todos', filter_singluten:'Sin gluten', filter_vegetariano:'Vegetariano',
+    filter_bajosodio:'Bajo en sodio', filter_postre:'Postres', filter_favoritos:'★ Favoritos',
+    dishes_available: n => n + ' plato' + (n===1?'':'s') + ' disponible' + (n===1?'':'s'),
+  },
+  en: {
+    size_mobile:'Mobile', size_desktop:'Desktop',
+    simerr:'Simulate payment error (demo)',
+    prep_label_short:'Prep time', seg:'sec', queue_label_short:'Queue',
+    accelerate:'⏩ Fast-forward to "Ready" (demo)',
+    nav_menu:'Menu', nav_pedidos:'Orders', nav_cuenta:'Account', nav_soporte:'Support',
+    greeting:'Hi,',
+    no_order:"You don't have an active order yet today. Check the menu and build yours.",
+    menu_today:"Today's menu", see_all:'See all ›', see_full_menu:'See full menu ›',
+    back_inicio:'Back to Home', back_menu:'Back to menu',
+    no_match:'No dishes match those filters. Try removing one.',
+    photo_of: name => `Photo of ${name}`,
+    add_to_cart: name => `Add ${name} to order`,
+    in_cart: n => `, ${n} in the cart`,
+    added: name => `${name} added`,
+    added_announce: name => `${name} added to your order`,
+    fav_add: name => `${name} added to favorites`,
+    fav_remove: name => `${name} removed from favorites`,
+    zoom_photo: name => `View larger photo of ${name}`,
+    remove_item: name => `Remove ${name} from order`,
+    removed: name => `${name} removed`,
+    removed_announce: name => `${name} removed from your order`,
+    confirm_title:'Confirm order', confirm_sub:'Review your order before paying',
+    your_data:'Your details', label_nombre:'First name', label_apellido:'Last name',
+    data_note:"We'll use this to greet you and to let you know when your order is ready.",
+    your_order:'Your order', empty_cart:'Your order is empty.', total:'Total',
+    pickup_info:'Pick up at Floor 1 Cafeteria · ready in 15-20 min',
+    tagline:'Order your lunch without queuing · Floor 1 Cafeteria',
+    kitchen:'Kitchen', kitchen_title:'Kitchen', kitchen_sub:'Staff view: orders received in this browser',
+    k_none:'No new orders.', k_none_hint:'When a customer pays, the order will show up here.', k_start:'Start preparing', k_ready:'Mark as ready', k_cancel:'Cancel order',
+    k_status_new:'New', k_status_prep:'Preparing', k_status_ready:'Ready', k_since: m => m < 1 ? 'Received less than 1 min ago' : `Received ${m} min ago`, k_eta: t => `Estimated time left: ${t}`,
+    k_customer:'Customer', k_payment:'Payment', k_recent:'Previous orders', k_cancelled:'The kitchen cancelled your order.',
+    search_ph:'Search dishes…', avoid_lbl:'Avoid:', allergen_note: l => `Contains: ${l}`,
+    al_gluten:'Gluten', al_lacteos:'Dairy', al_huevo:'Egg', al_soya:'Soy', al_demo:'Sample allergen information for the prototype; confirm with the cafeteria.',
+    pickup_title:'Do you have your order?', pickup_hint:'Confirm it to close the order and tell us how it was.', got_it:'I picked it up',
+    rate_title:'How was your order?', rate_ph:'Tell us more (optional)', rate_fav:'Save these dishes to favorites if I liked them (4 or 5 stars)', rate_send:'Send', rate_skip:'Skip',
+    rate_pick:'Pick 1 to 5 stars.', rate_thanks:'Thanks for your feedback!', rate_thanks_fav:'Thanks! We saved your dishes to favorites.', star_n: n => n === 1 ? '1 star' : `${n} stars`, your_rating:'Your rating',
+    side_order:'Your order', side_cart:'In your cart', side_favs:'Your favorites', side_favs_empty:'Tap the star on a dish to see it here.', side_view:'View order', side_pay:'Go to pay', side_total:'Total',
+    sound_label:'Sound', snd_pop:'Bubble', snd_marimba:'Marimba', snd_candy:'Candy', snd_off:'Mute',
+    order_number_title:'Your order number', order_number_hint:'Tell it at the counter when you pick up',
+    reorder:'↻ Order again', reordered: n => n === 1 ? 'Added 1 dish to your order' : `Added ${n} dishes to your order`, reorder_none:'Those dishes are no longer on today\'s menu.',
+    bubble_aria:'My order: open summary', bubble_panel:'Your order summary', bp_order:'Order', bp_cart_title:'Your order in progress',
+    bp_go_pay:'Go to pay', bp_keep:'Keep browsing', bp_view_order:'View my order', bp_ready:'Ready for pickup!', bp_in: t => `Ready in ${t}`,
+    bp_more: n => `and ${n} more…`, bp_items: n => n === 1 ? '1 dish' : `${n} dishes`,
+    acc_add_card:'Add card', acc_saved_hint:'This card will be used for your next orders.',
+    pickup_est: m => `Pick up at Floor 1 Cafeteria · ready in ~${m} min depending on your order`,
+    pay_card:'Credit / debit card', pay_cash:'Cash at pickup', credit:'Credit', debit:'Debit',
+    card_type:'Card type', card_number:'Card number', card_holder:'Name on card', card_exp:'Expires (MM/YY)', card_cvv:'CVV',
+    card_privacy:'We only keep the type, last 4 digits and expiry on this device. Never the full number or the CVV.',
+    save_card:'Save card', cancel:'Cancel', remove_card:'Remove', add_card:'Add card', no_card:'No saved card',
+    cash_note:'You will pay at the counter when you pick up your order at the Floor 1 Cafeteria.',
+    card_saved:'Card saved', card_removed:'Card removed',
+    err_number:'The card number must have 13 to 19 digits.', err_holder:'Enter the name as it appears on the card.',
+    err_exp:'Check the expiry: use MM/YY and a date that has not passed.', err_cvv:'The CVV must have 3 digits (4 for American Express).',
+    need_method:'Add a card or choose cash to continue.',
+    pay_with: (b,t,l4) => `${b} ${t} •••• ${l4}`, pay_cash_label:'Cash at pickup', pay_row:'Payment',
+    confirming:'Confirming order…', confirming_announce:'Confirming your order, one moment.',
+    eta_title: m => `(${m}) NutriTurno`,
+    payment_method:'Payment method', card:'Card •••• 4821', change:'Change',
+    name_error:'Enter your first and last name so we can let you know when your order is ready.',
+    change_unavailable:'Changing the payment method is not available in this prototype.',
+    need_dish:'Add at least one dish before continuing.',
+    pay:'Pay', processing:'Processing payment…', processing_announce:'Processing your payment, one moment.',
+    pay_error:'We could not process your payment. Check your card and try again.',
+    pay_error_announce:'The payment could not be processed. Check your payment method.',
+    track_note:'You can track the status from Orders',
+    note_placeholder:'Note (e.g. no onion)',
+    status_title:'Order status', order_hash:'Order #',
+    no_active:"You don't have an active order", go_see_menu:'Go to the menu and build your order to see it here.',
+    see_menu:'See menu',
+    stage_received:'Received', stage_prep:'Preparing', stage_ready:'Ready',
+    msg_received:'We received your order', msg_prep:'Your order is being prepared', msg_ready:'Your order is ready for pickup!',
+    ready_in: s => 'Ready in ' + s,
+    pickup_now:'Pick it up at Floor 1 Cafeteria',
+    queue_ahead: n => n===1 ? '1 person ahead of you in line' : `${n} people ahead of you in line`,
+    notif_on:"Notification on: we'll let you know when it's ready.",
+    order_detail:'Order detail', cancel_order:'Cancel order',
+    order_cancelled:'Order cancelled',
+    sim_on:'Payment-error simulation on', sim_off:'Payment-error simulation off',
+    order_confirmed:'Payment confirmed. Your order was received.',
+    no_active_order:'There is no order being prepared',
+    accelerating:'Fast-forwarding the preparation time.',
+    time_updated:'Preparation time updated.',
+    queue_updated:'Queue updated.',
+    ready_title:'YOUR ORDER IS READY TO EAT!',
+    ready_sub: name => `${name}, pick it up at Floor 1 Cafeteria. It will keep ringing until you confirm below.`,
+    ready_announce: name => `Your order is ready to eat, ${name}!`,
+    ready_ok:'OK, thanks!', notif_confirmed:'Notification confirmed.',
+    cuenta_title:'Your account', cuenta_sub:'Data saved only on this device',
+    cuenta_datos:'Your details', cuenta_save:'Save',
+    cuenta_fav:'★ Favorites', cuenta_fav_empty:'Tap the star on a dish in the menu to save it here.',
+    cuenta_hist:'Order history', cuenta_hist_empty:"You haven't placed any orders yet.",
+    cuenta_clear:'Clear history',
+    filter_todos:'All', filter_singluten:'Gluten-free', filter_vegetariano:'Vegetarian',
+    filter_bajosodio:'Low sodium', filter_postre:'Desserts', filter_favoritos:'★ Favorites',
+    dishes_available: n => n + ' dish' + (n===1?'':'es') + ' available',
+  },
+};
+function T(key, ...args){
+  const v = (STR[lang] && STR[lang][key] !== undefined) ? STR[lang][key] : STR.es[key];
+  return typeof v === 'function' ? v(...args) : v;
+}
+function applyI18n(){
+  if (typeof renderSoundSeg === 'function' && typeof soundTheme !== 'undefined') renderSoundSeg();
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = T(el.dataset.i18n);
+    if (typeof v === 'string') el.firstChild ? (el.childNodes[0].nodeType===3 ? el.childNodes[0].textContent = v : el.textContent = v) : el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = T(el.dataset.i18nPh); if (typeof v === 'string') el.placeholder = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = T(el.dataset.i18nAria); if (typeof v === 'string') el.setAttribute('aria-label', v); });
+  document.documentElement.lang = lang;
+  const es = document.getElementById('btn-lang-es'), en = document.getElementById('btn-lang-en');
+  if (es) es.setAttribute('aria-pressed', String(lang==='es'));
+  if (en) en.setAttribute('aria-pressed', String(lang==='en'));
+}
+function setLang(l){
+  lang = l; safeSet('nutriturno_lang', l);
+  applyI18n();
+  renderChips(); renderInicioPreview(); renderMenuFull(); renderCuenta(); renderPayment();
+  if (document.getElementById('screen-confirmar').classList.contains('is-active')) renderConfirmar();
+  if (document.getElementById('screen-estado').classList.contains('is-active')) renderEstado();
+  document.getElementById('inicio-greeting').textContent = T('greeting') + ' ' + profile.nombre;
+}
+
+/* ---- theme (manual light/dark, on top of the system default) ---- */
+let themeMode = safeGet('nutriturno_theme') || 'auto';
+function applyTheme(){
+  if (themeMode === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', themeMode);
+  ['auto','light','dark'].forEach(m => {
+    const btn = document.getElementById('btn-theme-' + m);
+    if (btn) btn.setAttribute('aria-pressed', String(m === themeMode));
+  });
+}
+function setThemeMode(mode){ themeMode = mode; safeSet('nutriturno_theme', mode); applyTheme(); }
+
+/* ---- local "account": profile with name, favorites and order history ---- */
+function loadProfile(){
+  try {
+    const raw = safeGet('nutriturno_profile');
+    if (raw){
+      const p = JSON.parse(raw);
+      return {
+        nombre: p.nombre || 'Carlos',
+        apellido: p.apellido || 'Pérez',
+        favoritos: Array.isArray(p.favoritos) ? p.favoritos : [],
+        historial: Array.isArray(p.historial) ? p.historial : [],
+        card: (p.card && p.card.last4) ? p.card : null,
+      };
+    }
+  } catch(e){}
+  return { nombre:'Carlos', apellido:'Pérez', favoritos:[], historial:[], card:null };
+}
+function saveProfile(){ safeSet('nutriturno_profile', JSON.stringify(profile)); }
+let profile = loadProfile();
+let customerName = [profile.nombre, profile.apellido].filter(Boolean).join(' ') || profile.nombre;
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function isFav(id){ return profile.favoritos.includes(id); }
+function toggleFavorite(id){
+  const d = DISHES.find(x => x.id === id);
+  const i = profile.favoritos.indexOf(id);
+  let nowFav;
+  if (i >= 0){ profile.favoritos.splice(i,1); nowFav = false; } else { profile.favoritos.push(id); nowFav = true; }
+  saveProfile();
+  justFav = id; setTimeout(()=>{ justFav = null; }, 600);
+  sfx(nowFav ? 'fav' : 'tap');
+  renderMenuFull(); renderInicioPreview(); renderCuenta();
+  announce(nowFav ? T('fav_add', dishName(d)) : T('fav_remove', dishName(d)));
+}
+
+let activeFilter = 'todos';
+let justAdded = null, justFav = null;
+let cart = {};        // id -> qty
+let cartNotes = {};   // id -> note text
+let order = null;     // {id, items, total, stage, totalSeconds, remaining, customerName, queueAhead}
+
+function fmt(n){ return '$' + n.toLocaleString('es-CO'); }
+function announce(msg){ document.getElementById('announcer').textContent = msg; }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('is-shown');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('is-shown'), 2600);
+}
+
+function renderAllergenChips(){
+  const g = document.getElementById('allergen-group'); if (!g) return;
+  g.innerHTML = `<span class="lbl">${T('avoid_lbl')}</span>` + ALLERGENS.map(a => `<button class="chip avoid" aria-pressed="${avoid.includes(a)}" onclick="toggleAvoid('${a}')">${T('al_' + a)}</button>`).join('') + `<span class="field-note" style="flex-basis:100%; margin:0">${T('al_demo')}</span>`;
+}
+function renderChips(){
+  renderAllergenChips();
+  const wrap = document.getElementById('chip-group');
+  wrap.innerHTML = FILTERS.map(f => `<button class="chip" aria-pressed="${f.id===activeFilter}" onclick="setFilter('${f.id}')">${T(f.key)}</button>`).join('');
+}
+function setFilter(id){
+  activeFilter = id;
+  sfx('chip');
+  renderChips();
+  renderMenuFull(); stagger('menu-dish-list');
+  announce('Filtro: ' + T(FILTERS.find(f=>f.id===id).key));
+}
+function filteredDishes(){
+  let list = DISHES;
+  if (activeFilter === 'favoritos') list = list.filter(d => profile.favoritos.includes(d.id));
+  else if (activeFilter !== 'todos') list = list.filter(d => d.diet === activeFilter);
+  if (avoid.length) list = list.filter(d => !(DISH_ALLERGENS[d.id] || []).some(a => avoid.includes(a)));
+  const q = norm(searchQuery).trim();
+  if (q) list = list.filter(d => norm(d.name).includes(q) || norm(dishName(d)).includes(q) || norm(dishTag(d)).includes(q) || norm(d.tag).includes(q));
+  return list;
+}
+
+function dishCardHTML(d){
+  const qty = cart[d.id]||0;
+  const fav = isFav(d.id);
+  const name = dishName(d), tag = dishTag(d);
+  const thumbInner = d.img
+    ? `<img src="${d.img}" alt="" loading="lazy" onload="this.parentNode.classList.add('is-loaded')">`
+    : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="1.6" fill="currentColor" stroke="none"/><path d="M4 17l5-6 3 3.5L16 9l4 8"/></svg>`;
+  return `<div class="dish-card">
+    <div class="thumb" role="button" tabindex="0" aria-label="${T('zoom_photo', name)}" onclick="openLightbox('${d.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${d.id}')}">
+      ${thumbInner}
+      <button class="fav-btn${d.id===justFav?' pop':''}" aria-pressed="${fav}" aria-label="${fav ? T('fav_remove', name) : T('fav_add', name)}" onclick="event.stopPropagation(); toggleFavorite('${d.id}')">${fav ? '★' : '☆'}</button>
+    </div>
+    <div class="dish-info">
+      <span class="dish-name">${name}</span>
+      ${tag ? `<span class="tag">${tag}</span>` : ''}
+      ${allergenText(d) ? `<span class="allergen-note">${allergenText(d)}</span>` : ''}
+      <div class="price-row">
+        <span class="price">${fmt(d.price)}</span>
+        <button class="add-btn${d.id===justAdded?' pop':''}" aria-label="${T('add_to_cart', name)}${qty?T('in_cart', qty):''}" onclick="addToCart('${d.id}')">+</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openLightbox(id){
+  const d = DISHES.find(x=>x.id===id);
+  if (!d) return;
+  const name = dishName(d), tag = dishTag(d);
+  const box = document.getElementById('photo-lightbox');
+  box.querySelector('.lightbox-body').innerHTML = `
+    <span class="dish-name">${name}</span>
+    ${tag ? `<div class="tag" style="margin-top:4px">${tag}</div>` : ''}
+    ${allergenText(d) ? `<div class="allergen-note" style="margin-top:4px">${allergenText(d)}</div>` : ''}
+    <div class="price-row" style="margin-top:10px">
+      <span class="price">${fmt(d.price)}</span>
+      <button class="add-btn" aria-label="${T('add_to_cart', name)}" onclick="addToCart('${d.id}'); closeLightbox()">+</button>
+    </div>`;
+  box.querySelector('img').src = d.img || '';
+  sfx('open');
+  box.classList.add('is-open');
+  box.setAttribute('aria-hidden','false');
+  document.getElementById('lightbox-close-btn').focus();
+}
+function closeLightbox(){
+  const box = document.getElementById('photo-lightbox');
+  if (box.classList.contains('is-open')) sfx('close');
+  box.classList.remove('is-open');
+  box.setAttribute('aria-hidden','true');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('photo-lightbox').classList.contains('is-open')) closeLightbox();
+});
+
+function inicioPreviewCount(){
+  if (document.getElementById('device').dataset.mode !== 'desktop') return 3;      // phone layout stays as it was
+  const el = document.getElementById('inicio-dish-preview');
+  const w = (el && el.clientWidth) || (window.innerWidth - 320);
+  const cols = Math.max(2, Math.floor((w + 24) / (220 + 24)));
+  return Math.max(cols, Math.floor(Math.min(DISHES.length, cols * 2) / cols) * cols);   // only complete rows, no orphan cards
+}
+function renderInicioPreview(){
+  document.getElementById('inicio-dish-preview').innerHTML = DISHES.slice(0, inicioPreviewCount()).map(dishCardHTML).join('');
+  if (typeof renderInicioSide === 'function') renderInicioSide();
+}
+let _rsz; window.addEventListener('resize', () => { clearTimeout(_rsz); _rsz = setTimeout(renderInicioPreview, 150); });
+function renderMenuFull(){
+  const list = filteredDishes();
+  document.getElementById('menu-count').textContent = T('dishes_available', list.length);
+  document.getElementById('menu-empty').hidden = list.length !== 0;
+  document.getElementById('menu-dish-list').innerHTML = list.map(dishCardHTML).join('');
+}
+
+function stagger(id){
+  const el = document.getElementById(id); if (!el) return;
+  el.classList.remove('stagger'); void el.offsetWidth; el.classList.add('stagger');
+  setTimeout(() => el.classList.remove('stagger'), 900);
+}
+function addToCart(id, qty){
+  qty = qty || 1;
+  let fromRect = null;
+  try { const ev = window.event; const b = ev && ev.target && ev.target.closest && ev.target.closest('.add-btn'); if (b) fromRect = b.getBoundingClientRect(); } catch(e){}
+  cart[id] = (cart[id]||0) + qty;
+  const d = DISHES.find(x=>x.id===id);
+  justAdded = id; setTimeout(() => { justAdded = null; }, 600);
+  sfx('add');
+  toast(T('added', dishName(d)));
+  announce(T('added_announce', dishName(d)));
+  renderInicioPreview(); renderMenuFull();
+  updateBubble(true);
+  if (fromRect) flyToBubble(fromRect);
+}
+function flyToBubble(r){
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const wrap = document.getElementById('bubble-wrap'); if (wrap.hidden) return;
+    const b = wrap.getBoundingClientRect();
+    const dot = document.createElement('div');
+    dot.style.cssText = 'position:fixed; z-index:75; width:20px; height:20px; border-radius:50%; background:var(--amber); border:2px solid #2B1710; pointer-events:none; left:0; top:0;';
+    document.body.appendChild(dot);
+    const x0 = r.left + r.width/2 - 10, y0 = r.top + r.height/2 - 10, x1 = b.left + b.width/2 - 10, y1 = b.top + b.height/2 - 10;
+    const a = dot.animate([
+      { transform:`translate(${x0}px,${y0}px) scale(1)`, opacity:1 },
+      { transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1) - 60}px) scale(1.2)`, opacity:1, offset:.5 },
+      { transform:`translate(${x1}px,${y1}px) scale(.3)`, opacity:.2 }
+    ], { duration:620, easing:'cubic-bezier(.4,.1,.3,1)' });
+    a.onfinish = () => dot.remove();
+  } catch(e){}
+}
+
+function removeFromCart(id){
+  const d = DISHES.find(x=>x.id===id);
+  delete cart[id];
+  delete cartNotes[id];
+  sfx('remove');
+  toast(T('removed', dishName(d)));
+  announce(T('removed_announce', dishName(d)));
+  renderInicioPreview(); renderMenuFull(); renderConfirmar();
+  updateBubble(true);
+}
+
+function cartEntries(){
+  return Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({...DISHES.find(d=>d.id===id), qty:q}));
+}
+function cartTotal(){ return cartEntries().reduce((s,e)=>s+e.price*e.qty,0); }
+
+function renderConfirmar(){
+  const entries = cartEntries();
+  const rowsHTML = entries.length
+    ? entries.map(e => `
+      <div class="cart-row-note">
+        <div class="row-main">
+          <span class="row-label">${e.qty}x&nbsp; ${dishName(e)}</span>
+          <span>${fmt(e.price*e.qty)}</span>
+          <button class="remove-btn" aria-label="${T('remove_item', dishName(e))}" onclick="removeFromCart('${e.id}')">✕</button>
+        </div>
+        <input type="text" class="note-input" placeholder="${T('note_placeholder')}" value="${escapeHtml(cartNotes[e.id]||'')}" oninput="cartNotes['${e.id}']=this.value">
+      </div>`).join('')
+    : `<div class="empty-mini">${emptyArt('cart')}<p class="field-note">${T('empty_cart')}</p></div>`;
+  document.getElementById('cart-rows').innerHTML = rowsHTML;
+  const total = cartTotal();
+  document.getElementById('cart-total').textContent = fmt(total);
+  document.getElementById('btn-pagar-amount').textContent = fmt(total);
+  document.getElementById('pickup-info').textContent = T('pickup_est', Math.max(1, Math.round(prepSecondsFor(entries)/60)));
+  renderPayment();
+  const btn = document.getElementById('btn-pagar');
+  const err = document.getElementById('confirmar-error');
+  if (entries.length === 0){
+    btn.disabled = true; btn.setAttribute('aria-disabled','true');
+    err.hidden = false;
+    document.getElementById('confirmar-error-text').textContent = T('need_dish');
+  } else {
+    btn.disabled = false; btn.removeAttribute('aria-disabled');
+    err.hidden = true;
+  }
+}
+
+/* ---- sound: synthesized beep (no external audio file, so it works fully offline) ---- */
+let audioCtx = null;
+let readyLoopHandle = null;
+function unlockAudio(){
+  if (!audioCtx){
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+}
+function playBeepPair(){
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  [0, .16].forEach((offset, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(i===0 ? 880 : 1174.7, now + offset);
+    gain.gain.setValueAtTime(0.0001, now + offset);
+    gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.14);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now + offset); osc.stop(now + offset + 0.16);
+  });
+}
+/* ---- soft sound effects (all synthesized with Web Audio: no files, works offline) ---- */
+let soundTheme = safeGet('nutriturno_sound') || 'pop';
+if (!['pop','marimba','candy','off'].includes(soundTheme)) soundTheme = 'pop';
+const PENT = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];   // C major pentatonic: always sounds pleasant
+let comboN = 0, comboAt = 0;
+function tone(o){
+  const t0 = audioCtx.currentTime + (o.at || 0);
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = o.type || 'sine';
+  osc.frequency.setValueAtTime(o.f0, t0);
+  if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t0 + o.dur * (o.sweep || 0.8));
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(o.vol || 0.2, t0 + (o.attack || 0.008));
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + o.dur);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + o.dur + 0.03);
+}
+function puff(at, vol){      // tiny filtered-noise burst: the "pop" of a rubber balloon
+  const len = Math.floor(audioCtx.sampleRate * 0.045), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.8;
+  const g = audioCtx.createGain(); g.gain.value = vol || 0.15;
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination); src.start(audioCtx.currentTime + (at || 0));
+}
+const bell = (f, at, vol) => { tone({f0:f, dur:.55, vol:vol||.16, attack:.004, at}); tone({f0:f*2.76, dur:.28, vol:(vol||.16)*.35, attack:.003, at}); tone({f0:f*5.4, dur:.12, vol:(vol||.16)*.12, attack:.002, at}); };
+const marimba = (f, at, vol) => { tone({f0:f, dur:.32, vol:vol||.24, attack:.003, at}); tone({f0:f*4, dur:.07, vol:(vol||.24)*.3, attack:.002, at}); };
+const SFX = {
+  pop: {
+    open(){ tone({f0:340, f1:1200, dur:.12, vol:.26, sweep:.9}); puff(0.005, .16); tone({f0:1600, f1:800, dur:.07, vol:.07, at:.1}); },
+    close(){ tone({f0:950, f1:320, dur:.1, vol:.2}); puff(0, .06); },
+    add(n){ const f = PENT[Math.min(n, PENT.length-1)]; tone({f0:f*.6, f1:f*1.5, dur:.13, vol:.22, sweep:.7}); puff(0.01, .09); },
+    remove(){ tone({f0:620, f1:200, dur:.16, vol:.2}); },
+    fav(){ [0,1,2].forEach(i => tone({f0:PENT[2+i*2], f1:PENT[2+i*2]*1.25, dur:.1, vol:.15, at:i*.06})); },
+    chip(){ tone({f0:700, f1:950, dur:.055, vol:.12}); },
+    bubble(){ tone({f0:480, f1:1050, dur:.11, vol:.24}); puff(0.01, .08); },
+    success(){ [0,2,4,5].forEach((k,i) => tone({f0:PENT[k], f1:PENT[k]*1.06, dur:.18, vol:.18, at:i*.09})); },
+    tap(){ tone({f0:640, f1:520, dur:.05, vol:.1}); }
+  },
+  marimba: {
+    open(){ marimba(PENT[4], 0, .26); marimba(PENT[6], .07, .22); },
+    close(){ marimba(PENT[5], 0, .2); marimba(PENT[2], .07, .18); },
+    add(n){ marimba(PENT[n % PENT.length], 0, .26); },
+    remove(){ marimba(PENT[1]*.5, 0, .26); },
+    fav(){ [0,2,4,6].forEach((k,i) => marimba(PENT[k], i*.06, .18)); },
+    chip(){ marimba(PENT[5], 0, .14); },
+    bubble(){ marimba(PENT[3], 0, .24); marimba(PENT[3]*2, .06, .16); },
+    success(){ [0,2,3,5].forEach((k,i) => marimba(PENT[k], i*.1, .22)); },
+    tap(){ marimba(PENT[4], 0, .1); }
+  },
+  candy: {
+    open(){ bell(1568, 0, .16); bell(2093, .06, .12); },
+    close(){ bell(1175, 0, .12); },
+    add(n){ bell(PENT[(n+2) % PENT.length]*2, 0, .15); },
+    remove(){ bell(660, 0, .14); },
+    fav(){ [4,5,6,7].forEach((k,i) => bell(PENT[k]*2, i*.07, .1)); },
+    chip(){ bell(1760, 0, .08); },
+    bubble(){ bell(1397, 0, .15); bell(1976, .05, .1); },
+    success(){ [3,4,5,7].forEach((k,i) => bell(PENT[k]*2, i*.1, .13)); },
+    tap(){ bell(1568, 0, .06); }
+  }
+};
+function sfx(name){
+  if (soundTheme === 'off') return;
+  try {
+    unlockAudio();
+    if (!audioCtx) return;
+    const th = SFX[soundTheme]; if (!th || !th[name]) return;
+    if (name === 'add'){ const now = performance.now(); comboN = (now - comboAt < 1600) ? comboN + 1 : 0; comboAt = now; th.add(comboN); }
+    else th[name]();
+  } catch(e){}
+}
+function setSound(t){
+  soundTheme = t; safeSet('nutriturno_sound', t);
+  renderSoundSeg();
+  if (t !== 'off'){ sfx('open'); }
+  announce(T('sound_label') + ': ' + T('snd_' + t));
+}
+function renderSoundSeg(){
+  ['pop','marimba','candy','off'].forEach(t => {
+    const b = document.getElementById('snd-' + t); if (!b) return;
+    b.setAttribute('aria-pressed', String(t === soundTheme));
+    b.setAttribute('aria-label', T('snd_' + t)); b.title = T('snd_' + t);
+  });
+}
+document.addEventListener('pointerdown', () => { try { unlockAudio(); } catch(e){} }, {once:true});
+
+function startReadyLoop(){
+  unlockAudio();
+  playBeepPair();
+  clearInterval(readyLoopHandle);
+  readyLoopHandle = setInterval(playBeepPair, 900);
+}
+function stopReadyLoop(){
+  clearInterval(readyLoopHandle);
+  readyLoopHandle = null;
+}
+
+function openReadyModal(){
+  if (kitchenTab) return;
+  document.getElementById('ready-modal-sub').textContent = T('ready_sub', order ? order.customerName : customerName);
+  document.getElementById('ready-modal-num').textContent = order ? '#' + order.id : '';
+  const modal = document.getElementById('ready-modal');
+  modal.hidden = false;
+  document.getElementById('btn-ready-ok').focus();
+  startReadyLoop();
+  announce(T('ready_announce', order ? order.customerName : customerName));
+  try { if (navigator.vibrate) navigator.vibrate([300,150,300]); } catch(e){}
+  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification('NutriTurno', { body: T('ready_title') }); } catch(e){}
+}
+function closeReadyModal(){
+  document.title = 'NutriTurno';
+  document.getElementById('ready-modal').hidden = true;
+  stopReadyLoop();
+  announce(T('notif_confirmed'));
+}
+
+/* ---- preparation time: estimated from the order, counted in real time (survives reloads) ---- */
+let orderTimerHandle = null;
+const DEMO_FAST = (location.hash || '').toLowerCase() === '#demo';   // hidden presentation shortcut: no UI, 25 s estimate
+function prepSecondsFor(entries){
+  if (DEMO_FAST) return 25;
+  const units = entries.reduce((s,e)=>s+e.qty, 0);
+  return Math.max(600, Math.min(1500, 480 + 120*units));          // 10–25 min, grows with the number of dishes
+}
+function fmtTime(s){
+  s = Math.max(0, Math.round(s));
+  const m = Math.floor(s/60), r = s%60;
+  return m + ':' + String(r).padStart(2,'0');
+}
+function saveOrder(){
+  if (order) safeSet('nutriturno_order', JSON.stringify(order)); else { try { localStorage.removeItem('nutriturno_order'); } catch(e){} }
+}
+function restoreOrder(){
+  try {
+    const raw = safeGet('nutriturno_order'); if (!raw) return;
+    const o = JSON.parse(raw);
+    if (!o || !o.id || !o.endsAt || !Array.isArray(o.items)) return;
+    order = o;
+    order.remaining = Math.max(0, Math.ceil((order.endsAt - Date.now())/1000));
+    updateStageFromRemaining();
+    if (order.remaining > 0) startOrderTimer();
+  } catch(e){ order = null; }
+}
+const kitchenTab = (location.hash || '').toLowerCase() === '#cocina';
+function startOrderTimer(){
+  clearInterval(orderTimerHandle);
+  const tick = () => {
+    if (!order) { clearInterval(orderTimerHandle); return; }
+    order.remaining = Math.max(0, Math.ceil((order.endsAt - Date.now())/1000));
+    updateStageFromRemaining();
+    order.queueAhead = order.remaining > 0 ? Math.round(order.queueInitial * order.remaining / order.totalSeconds) : 0;
+    if (!kitchenTab) document.title = order.remaining > 0 ? T('eta_title', fmtTime(order.remaining)) : 'NutriTurno';
+    renderEstado(); renderKitchen(); renderInicioSide();
+    if (order.remaining <= 0){
+      clearInterval(orderTimerHandle);
+      orderTimerHandle = null;
+      order.stage = 2; renderEstado(); renderKitchen();
+      if (!kitchenTab && !order.notified){ order.notified = true; saveOrder(); openReadyModal(); }
+    }
+  };
+  orderTimerHandle = setInterval(tick, 1000);
+  tick();
+}
+function syncOrderFromStorage(){
+  const raw = safeGet('nutriturno_order');
+  if (!raw){
+    const had = !!order;
+    order = null; clearInterval(orderTimerHandle); orderTimerHandle = null; closeReadyModal();
+    renderEstado(); renderKitchen(); renderInicioSide();
+    if (had && !kitchenTab){ toast(T('k_cancelled')); }
+    return;
+  }
+  try {
+    const o = JSON.parse(raw); if (!o || !o.id || !o.endsAt) return;
+    order = o; order.remaining = Math.max(0, Math.ceil((order.endsAt - Date.now())/1000));
+    updateStageFromRemaining();
+    if (order.remaining > 0 || !order.notified) startOrderTimer(); else { order.stage = 2; renderEstado(); renderKitchen(); renderInicioSide(); }
+  } catch(e){}
+}
+window.addEventListener('storage', e => { if (e.key === 'nutriturno_order') syncOrderFromStorage(); });
+
+function updateStageFromRemaining(){
+  if (!order) return;
+  const frac = 1 - (order.remaining / order.totalSeconds);
+  if (order.remaining <= 0) order.stage = 2;
+  else if (order.prepStarted || frac >= 1/3) order.stage = 1;
+  else order.stage = 0;
+}
+
+/* ---- payment method (card details never leave this device; only brand/type/last4/expiry are kept) ---- */
+let payMethod = 'card';
+let cardFormOpen = false, accFormOpen = false;
+const formId = p => p === 'card' ? 'pay-form' : p + '-form';
+function payFormHTML(p){
+  return `<form class="pay-form" id="${formId(p)}" novalidate onsubmit="return saveCard(event,'${p}')" autocomplete="on">
+    <label class="full"><span data-i18n="card_type">Tipo de tarjeta</span>
+      <select id="${p}-type"><option value="credito" data-i18n="credit">Crédito</option><option value="debito" data-i18n="debit">Débito</option></select></label>
+    <label class="full"><span data-i18n="card_number">Número de tarjeta</span>
+      <input id="${p}-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" oninput="onCardNumberInput(this,'${p}')"></label>
+    <label class="full"><span data-i18n="card_holder">Nombre en la tarjeta</span>
+      <input id="${p}-holder" autocomplete="cc-name" placeholder="CARLOS PÉREZ"></label>
+    <label><span data-i18n="card_exp">Vence (MM/AA)</span>
+      <input id="${p}-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" oninput="onExpInput(this,'${p}')"></label>
+    <label><span data-i18n="card_cvv">CVV</span>
+      <input id="${p}-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" oninput="this.value=this.value.replace(/\\D/g,'')"></label>
+    <p class="field-note field-error" id="${p}-error" role="alert" hidden style="grid-column:1 / -1; margin:0"></p>
+    <p class="field-note" style="grid-column:1 / -1; margin:0" data-i18n="card_privacy">Guardamos solo el tipo, los últimos 4 dígitos y el vencimiento en este dispositivo. Nunca el número completo ni el CVV.</p>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-secondary" data-i18n="save_card">Guardar tarjeta</button>
+      <button type="button" class="btn-ghost" id="${p}-cancel" onclick="cancelCardForm('${p}')" data-i18n="cancel">Cancelar</button>
+    </div>
+  </form>`;
+}
+function cardBrand(num){
+  if (/^4/.test(num)) return 'Visa';
+  if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(num)) return 'Mastercard';
+  if (/^3[47]/.test(num)) return 'American Express';
+  if (/^(36|38|30[0-5])/.test(num)) return 'Diners';
+  if (/^(6011|65)/.test(num)) return 'Discover';
+  return lang==='en' ? 'Card' : 'Tarjeta';
+}
+function onCardNumberInput(el, p){
+  const d = el.value.replace(/\D/g,'').slice(0,19);
+  const amex = /^3[47]/.test(d);
+  el.value = amex ? [d.slice(0,4), d.slice(4,10), d.slice(10,15)].filter(Boolean).join(' ') : d.replace(/(.{4})/g,'$1 ').trim();
+  clearCardError(p);
+}
+function onExpInput(el, p){
+  let d = el.value.replace(/\D/g,'').slice(0,4);
+  if (d.length >= 3) d = d.slice(0,2) + '/' + d.slice(2);
+  el.value = d; clearCardError(p);
+}
+function clearCardError(p){
+  const e = document.getElementById(p + '-error'); if (e) e.hidden = true;
+  ['number','holder','exp','cvv'].forEach(k => { const el = document.getElementById(p + '-' + k); if (el) el.removeAttribute('aria-invalid'); });
+}
+function cardFail(p, k, key){
+  const e = document.getElementById(p + '-error');
+  e.textContent = T(key); e.hidden = false;
+  const el = document.getElementById(p + '-' + k); el.setAttribute('aria-invalid','true'); el.focus();
+  announce(T(key));
+  return false;
+}
+function saveCard(ev, p){
+  if (ev) ev.preventDefault();
+  const g = k => document.getElementById(p + '-' + k);
+  const num = g('number').value.replace(/\D/g,'');
+  const holder = g('holder').value.trim();
+  const exp = g('exp').value;
+  const cvv = g('cvv').value;
+  clearCardError(p);
+  if (num.length < 13 || num.length > 19) return cardFail(p, 'number','err_number');
+  if (holder.length < 3 || !/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(holder)) return cardFail(p, 'holder','err_holder');
+  const m = /^(\d{2})\/(\d{2})$/.exec(exp);
+  const now = new Date(), yy = now.getFullYear() % 100, mm = now.getMonth() + 1;
+  if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] < yy || (+m[2] === yy && +m[1] < mm)) return cardFail(p, 'exp','err_exp');
+  const need = /^3[47]/.test(num) ? 4 : 3;
+  if (cvv.length !== need) return cardFail(p, 'cvv','err_cvv');
+  profile.card = { brand: cardBrand(num), type: g('type').value, last4: num.slice(-4), exp, holder };
+  saveProfile();
+  ['number','holder','exp','cvv'].forEach(k => g(k).value = '');   // never keep number/CVV in the page
+  cardFormOpen = false; accFormOpen = false;
+  renderPayment(); renderCuenta();
+  sfx('success');
+  toast(T('card_saved')); announce(T('card_saved'));
+  return false;
+}
+function editCard(){ cardFormOpen = true; renderPayment(); document.getElementById('card-number').focus(); }
+function cancelCardForm(p){ if (p === 'acc') accFormOpen = false; else cardFormOpen = false; clearCardError(p); renderPayment(); renderCuenta(); }
+function removeCard(){ profile.card = null; saveProfile(); cardFormOpen = false; accFormOpen = false; sfx('remove'); renderPayment(); renderCuenta(); toast(T('card_removed')); announce(T('card_removed')); }
+function accOpenForm(){ accFormOpen = true; renderCuenta(); sfx('tap'); const el = document.getElementById('acc-number'); if (el) el.focus(); }
+function setPayMethod(m){ payMethod = m; sfx('tap'); renderPayment(); }
+function cardLabel(c){ return T('pay_with', c.brand, c.type === 'debito' ? T('debit') : T('credit'), c.last4); }
+function renderPayment(){
+  const hasCard = !!profile.card;
+  const showForm = payMethod === 'card' && (!hasCard || cardFormOpen);
+  document.getElementById('pay-opt-card').setAttribute('aria-checked', String(payMethod==='card'));
+  document.getElementById('pay-opt-cash').setAttribute('aria-checked', String(payMethod==='cash'));
+  document.getElementById('pay-saved').hidden = !(payMethod==='card' && hasCard && !cardFormOpen);
+  if (hasCard) document.getElementById('pay-saved-text').textContent = cardLabel(profile.card);
+  document.getElementById('pay-form').style.display = showForm ? '' : 'none';
+  document.getElementById('card-cancel').hidden = !hasCard;
+  document.getElementById('pay-cash-note').hidden = payMethod !== 'cash';
+  const pe = document.getElementById('confirmar-error');
+  if (!pe.hidden && document.getElementById('confirmar-error-text').textContent === T('need_method') && (payMethod==='cash' || hasCard)) pe.hidden = true;
+}
+
+
+/* ---- floating bubble: draggable shortcut to the cart / live order status ---- */
+let bubblePos = null, bubbleOpen = false, bubbleSig = '', bubbleDragged = false, lastCartCount = 0, bubbleWasShown = false;
+const BSIZE = 62;
+function loadBubblePos(){ try { const p = JSON.parse(safeGet('nutriturno_bubble') || 'null'); if (p && typeof p.x === 'number' && typeof p.y === 'number') return p; } catch(e){} return null; }
+function clampBubble(){
+  if (!bubblePos) bubblePos = loadBubblePos() || { x: window.innerWidth - BSIZE - 12, y: 118 };
+  bubblePos.x = Math.max(8, Math.min(window.innerWidth - BSIZE - 8, bubblePos.x));
+  bubblePos.y = Math.max(8, Math.min(window.innerHeight - BSIZE - 8, bubblePos.y));
+}
+function placeBubble(smooth){
+  clampBubble();
+  const w = document.getElementById('bubble-wrap');
+  w.style.transition = smooth ? 'left .32s cubic-bezier(.2,1.25,.4,1), top .25s ease-out' : 'none';
+  w.style.left = bubblePos.x + 'px'; w.style.top = bubblePos.y + 'px';
+  const p = document.getElementById('bubble-panel');
+  const right = bubblePos.x + BSIZE/2 > window.innerWidth/2, below = bubblePos.y + BSIZE/2 < window.innerHeight/2;
+  p.style.left = right ? 'auto' : '0'; p.style.right = right ? '0' : 'auto';
+  p.style.top = below ? (BSIZE + 10) + 'px' : 'auto'; p.style.bottom = below ? 'auto' : (BSIZE + 10) + 'px';
+}
+function currentScreenName(){ const s = document.querySelector('.screen.is-active'); return s ? s.id.replace('screen-','') : ''; }
+function cartCount(){ return cartEntries().reduce((s,e)=>s+e.qty, 0); }
+function bubbleToggle(){
+  if (bubbleDragged) return;
+  bubbleOpen ? closeBubble(true) : openBubble();
+}
+function openBubble(){
+  bubbleOpen = true; bubbleSig = ''; sfx('bubble');
+  document.getElementById('bubble').setAttribute('aria-expanded','true');
+  document.getElementById('bubble-panel').hidden = false;
+  placeBubble(false); updateBubble(true);
+}
+function closeBubble(sound){
+  if (!bubbleOpen) return;
+  bubbleOpen = false; if (sound) sfx('close');
+  document.getElementById('bubble').setAttribute('aria-expanded','false');
+  document.getElementById('bubble-panel').hidden = true;
+}
+function bubbleGo(where){
+  closeBubble(false); sfx('tap');
+  if (where === 'estado'){ goTab('pedidos'); }
+  else if (where === 'pay'){ goTab('menu'); showScreen('confirmar'); }
+  else if (where === 'menu'){ goTab('menu'); showScreen('menu-full'); }
+}
+function bubblePanelHTML(){
+  const entries = cartEntries(); let h = '';
+  if (order){
+    const ready = order.stage === 2;
+    h += `<div class="bp-sec"><div class="bp-head"><strong>${T('bp_order')} #${order.id}</strong><span class="bp-chip${ready?' ready':''}" id="bp-chip"></span></div>
+      <p class="bp-line" id="bp-time"></p>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="bp-fill"></div></div>
+      <p class="bp-line" id="bp-queue" style="color:var(--amber-d); font-weight:700"></p>
+      <div class="bp-btns"><button type="button" class="btn btn-primary" onclick="bubbleGo('estado')">${T('bp_view_order')}</button></div></div>`;
+  }
+  if (entries.length){
+    const shown = entries.slice(0, 4);
+    h += `<div class="bp-sec"><div class="bp-head"><strong>${T('bp_cart_title')}</strong><span class="bp-chip">${T('bp_items', cartCount())}</span></div>`
+      + shown.map(e => `<div class="bp-row"><span>${e.qty}x ${escapeHtml(dishName(e))}</span><span>${fmt(e.price*e.qty)}</span></div>`).join('')
+      + (entries.length > 4 ? `<p class="bp-line">${T('bp_more', entries.length - 4)}</p>` : '')
+      + `<div class="bp-row" style="font-weight:800; margin-top:8px"><span>${T('total')}</span><span>${fmt(cartTotal())}</span></div>
+      <div class="bp-btns"><button type="button" class="btn btn-primary" onclick="bubbleGo('pay')">${T('bp_go_pay')}</button><button type="button" class="btn btn-secondary" onclick="bubbleGo('menu')">${T('bp_keep')}</button></div></div>`;
+  }
+  return h;
+}
+function updateBubble(force){
+  const wrap = document.getElementById('bubble-wrap'); if (!wrap) return;
+  const scr = currentScreenName(), entries = cartEntries(), n = cartCount();
+  const show = (entries.length > 0 || !!order) && scr !== 'confirmar' && scr !== 'estado' && scr !== 'cocina';
+  if (!show){ if (!wrap.hidden){ closeBubble(false); wrap.hidden = true; wrap.classList.remove('is-in'); bubbleWasShown = false; } return; }
+  if (wrap.hidden){ wrap.hidden = false; placeBubble(false); wrap.classList.remove('is-in'); void wrap.offsetWidth; wrap.classList.add('is-in'); }
+  const bubble = document.getElementById('bubble'), face = document.getElementById('bubble-face'), badge = document.getElementById('bubble-badge'), ring = document.getElementById('bubble-ring-fill');
+  const ready = !!order && order.stage === 2;
+  bubble.classList.toggle('ready', ready);
+  if (order){
+    const pct = order.totalSeconds ? Math.min(1, Math.max(0, 1 - order.remaining/order.totalSeconds)) : 1;
+    ring.style.strokeDashoffset = String(175.9 * (1 - pct));
+    face.textContent = ready ? '✓' : fmtTime(order.remaining);
+    face.style.fontSize = ready ? '1.5rem' : '.8rem';
+  } else {
+    ring.style.strokeDashoffset = '175.9';
+    face.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8L4 8z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg>';
+    face.style.fontSize = '';
+  }
+  badge.hidden = n === 0; badge.textContent = String(n);
+  bubble.setAttribute('aria-label', T('bubble_aria') + (n ? ' · ' + T('bp_items', n) : '') + (order ? ' · #' + order.id : ''));
+  if (n > lastCartCount){ wrap.classList.remove('bump'); void wrap.offsetWidth; wrap.classList.add('bump'); setTimeout(() => wrap.classList.remove('bump'), 600); }
+  lastCartCount = n;
+  if (bubbleOpen){
+    const sig = JSON.stringify([cart, order ? [order.id, order.stage] : null, lang]);
+    if (force || sig !== bubbleSig){ bubbleSig = sig; document.getElementById('bubble-panel').innerHTML = bubblePanelHTML(); }
+    if (order){
+      const chip = document.getElementById('bp-chip'), tm = document.getElementById('bp-time'), fl = document.getElementById('bp-fill'), q = document.getElementById('bp-queue');
+      if (chip){ chip.textContent = [T('stage_received'), T('stage_prep'), T('stage_ready')][order.stage]; tm.textContent = ready ? T('bp_ready') : T('bp_in', fmtTime(order.remaining));
+        fl.style.width = Math.round((order.totalSeconds ? 1 - order.remaining/order.totalSeconds : 1) * 100) + '%'; q.textContent = (!ready && order.queueAhead > 0) ? T('queue_ahead', order.queueAhead) : ''; }
+    }
+  }
+  document.getElementById('bubble-panel').setAttribute('aria-label', T('bubble_panel'));
+}
+(function initBubble(){
+  const b = document.getElementById('bubble'), wrap = document.getElementById('bubble-wrap');
+  let sx = 0, sy = 0, ox = 0, oy = 0, down = false;
+  b.addEventListener('pointerdown', e => {
+    down = true; bubbleDragged = false; sx = e.clientX; sy = e.clientY; ox = bubblePos ? bubblePos.x : 0; oy = bubblePos ? bubblePos.y : 0;
+    try { b.setPointerCapture(e.pointerId); } catch(_){}
+  });
+  b.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!bubbleDragged && Math.hypot(dx, dy) > 6){ bubbleDragged = true; closeBubble(false); }
+    if (bubbleDragged){ bubblePos = { x: ox + dx, y: oy + dy }; placeBubble(false); }
+  });
+  const end = () => {
+    if (!down) return; down = false;
+    if (bubbleDragged){
+      clampBubble();
+      bubblePos.x = (bubblePos.x + BSIZE/2 < window.innerWidth/2) ? 10 : window.innerWidth - BSIZE - 10;    // fly to the nearest side
+      safeSet('nutriturno_bubble', JSON.stringify(bubblePos)); placeBubble(true); sfx('tap');
+      setTimeout(() => { bubbleDragged = false; }, 60);
+    }
+  };
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  window.addEventListener('resize', () => { if (!wrap.hidden) placeBubble(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bubbleOpen){ closeBubble(true); b.focus(); } });
+  document.addEventListener('pointerdown', e => { if (bubbleOpen && !wrap.contains(e.target)) closeBubble(false); });
+  setInterval(() => updateBubble(false), 500);
+})();
+
+
+/* ---- pickup confirmation + rating ---- */
+let rateStars = 0;
+function renderStars(){
+  const w = document.getElementById('rate-stars'); if (!w) return;
+  w.innerHTML = [1,2,3,4,5].map(n => `<button type="button" class="star-btn${n <= rateStars ? ' on' : ''}" role="radio" aria-checked="${n === rateStars}" aria-label="${T('star_n', n)}" onclick="setStars(${n})">★</button>`).join('');
+}
+function setStars(n){ rateStars = n; renderStars(); sfx(n >= 4 ? 'fav' : 'tap'); }
+function openRate(){
+  rateStars = 0; renderStars();
+  document.getElementById('rate-comment').value = '';
+  document.getElementById('rate-card').hidden = false;
+  document.getElementById('pickup-card').hidden = true;
+  sfx('bubble');
+  document.getElementById('rate-card').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function finishOrder(){
+  order = null; saveOrder(); clearInterval(orderTimerHandle); orderTimerHandle = null; document.title = 'NutriTurno';
+  document.getElementById('rate-card').hidden = true;
+  renderEstado(); renderCuenta(); renderInicioSide(); updateBubble(true);
+}
+function submitRate(){
+  if (!rateStars){ toast(T('rate_pick')); announce(T('rate_pick')); return; }
+  const comment = (document.getElementById('rate-comment').value || '').trim();
+  const h = profile.historial.find(x => String(x.id) === String(order && order.id));
+  if (h){ h.rating = rateStars; if (comment) h.comment = comment; }
+  let favMsg = false;
+  if (rateStars >= 4 && document.getElementById('rate-fav').checked && order){
+    order.items.forEach(it => { if (!profile.favoritos.includes(it.id)) { profile.favoritos.push(it.id); favMsg = true; } });
+  }
+  saveProfile(); sfx('success');
+  finishOrder();
+  toast(favMsg ? T('rate_thanks_fav') : T('rate_thanks')); announce(favMsg ? T('rate_thanks_fav') : T('rate_thanks'));
+  renderMenuFull(); renderInicioPreview(); renderCuenta();
+  goTab('menu');
+}
+function skipRate(){ finishOrder(); goTab('menu'); }
+
+/* ---- kitchen (staff) view: works in the same tab or in a second tab (#cocina) synced through localStorage ---- */
+function toggleKitchen(force){
+  const open = (typeof force === 'boolean') ? force : !document.getElementById('screen-cocina').classList.contains('is-active');
+  document.getElementById('btn-kitchen').setAttribute('aria-pressed', String(open));
+  if (open){ showScreen('cocina'); sfx('tap'); } else { goTab('menu'); }
+}
+function kitchenStart(){ if (!order) return; order.prepStarted = true; updateStageFromRemaining(); saveOrder(); sfx('success'); renderKitchen(); renderEstado(); }
+function kitchenReady(){
+  if (!order) return;
+  order.prepStarted = true; order.endsAt = Date.now(); order.remaining = 0; saveOrder(); sfx('success');
+  if (!orderTimerHandle) startOrderTimer(); else { /* next tick (<=1s) finishes it */ }
+  renderKitchen();
+}
+function kitchenCancel(){
+  if (!order) return;
+  order = null; saveOrder(); clearInterval(orderTimerHandle); orderTimerHandle = null; closeReadyModal(); document.title = 'NutriTurno';
+  sfx('remove'); renderKitchen(); renderEstado(); renderInicioSide(); updateBubble(true);
+}
+function renderKitchen(){
+  const el = document.getElementById('kitchen-body'); if (!el || !document.getElementById('screen-cocina').classList.contains('is-active')) return;
+  let h = '';
+  if (order){
+    const ready = order.stage === 2, prep = order.stage === 1;
+    const since = Math.floor((Date.now() - (order.endsAt - order.totalSeconds*1000)) / 60000);
+    h += `<div class="k-order"><div class="k-top"><div><div class="k-num">#${order.id}</div><div class="field-note">${T('k_customer')}: <strong>${escapeHtml(order.customerName)}</strong> · ${T('k_since', Math.max(0, since))}</div></div>
+      <span class="k-pill${ready?' ready':''}">${ready ? T('k_status_ready') : prep ? T('k_status_prep') : T('k_status_new')}</span></div>
+      <ul class="k-items">${order.items.map(i => `<li>${i.qty}x <strong>${escapeHtml(dishName(i))}</strong>${i.note ? `<span class="k-note">${escapeHtml(i.note)}</span>` : ''}</li>`).join('')}</ul>
+      <div class="row"><span>${T('k_payment')}</span><span>${escapeHtml(order.payLabel || '')}</span></div>
+      <div class="row total"><span>${T('total')}</span><span>${fmt(order.total)}</span></div>
+      ${ready ? '' : `<p class="field-note">${T('k_eta', fmtTime(order.remaining))}</p>
+      <div class="k-btns">${prep ? '' : `<button class="btn btn-secondary" onclick="kitchenStart()">${T('k_start')}</button>`}<button class="btn btn-primary" onclick="kitchenReady()">${T('k_ready')}</button><button class="btn btn-secondary" onclick="kitchenCancel()">${T('k_cancel')}</button></div>`}</div>`;
+  } else {
+    h += `<div class="card"><div class="empty-mini">${emptyArt('plate')}<p style="font-weight:700">${T('k_none')}</p><p class="field-note">${T('k_none_hint')}</p></div></div>`;
+  }
+  const prev = profile.historial.filter(x => !order || String(x.id) !== String(order.id));
+  if (prev.length){
+    h += `<div class="card" style="margin-top:16px"><strong>${T('k_recent')}</strong>` + prev.slice(0, 5).map(x => `<div class="hist-item"><div class="hist-head"><strong>#${x.id}</strong><span class="field-note">${escapeHtml(x.date)}</span></div><div class="field-note">${x.items.map(it => `${it.qty}x ${escapeHtml(it.name)}`).join(', ')}</div></div>`).join('') + `</div>`;
+  }
+  el.innerHTML = h;
+}
+
+/* ---- desktop side panel on Inicio ---- */
+function renderInicioSide(){
+  const noOrder = document.getElementById('inicio-no-order'); if (noOrder) noOrder.hidden = !!order;
+  const so = document.getElementById('side-order'), sc = document.getElementById('side-cart'), sf = document.getElementById('side-favs');
+  if (!so || !sc || !sf) return;
+  if (order){
+    const ready = order.stage === 2;
+    so.hidden = false;
+    so.innerHTML = `<div class="sc-title"><strong>${T('side_order')}</strong><span class="bp-chip${ready?' ready':''}">${[T('stage_received'), T('stage_prep'), T('stage_ready')][order.stage]}</span></div>
+      <div class="side-order-num">#${order.id}</div>
+      <p class="bp-line">${ready ? T('bp_ready') : T('bp_in', fmtTime(order.remaining))}</p>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${Math.round((order.totalSeconds ? 1 - order.remaining/order.totalSeconds : 1)*100)}%"></div></div>
+      <button class="btn btn-primary" style="margin-top:12px; padding:10px 16px; font-size:.92rem" onclick="goTab('pedidos')">${T('side_view')}</button>`;
+  } else { so.hidden = true; }
+  const entries = cartEntries();
+  if (entries.length){
+    sc.hidden = false;
+    sc.innerHTML = `<div class="sc-title"><strong>${T('side_cart')}</strong><span class="bp-chip">${T('bp_items', cartCount())}</span></div>`
+      + entries.map(e => `<div class="side-row"><span>${e.qty}x ${escapeHtml(dishName(e))}</span><span>${fmt(e.price*e.qty)}</span></div>`).join('')
+      + `<div class="side-row" style="font-weight:800; border-top:1px dashed var(--border); margin-top:6px; padding-top:8px"><span>${T('side_total')}</span><span>${fmt(cartTotal())}</span></div>
+      <button class="btn btn-primary" style="margin-top:10px; padding:10px 16px; font-size:.92rem" onclick="showScreen('confirmar')">${T('side_pay')}</button>`;
+  } else { sc.hidden = true; }
+  const favs = DISHES.filter(d => profile.favoritos.includes(d.id));
+  sf.innerHTML = `<div class="sc-title"><strong>★ ${T('side_favs')}</strong></div>` + (favs.length
+    ? favs.map(d => `<div class="side-row"><span>${dishName(d)} <span class="field-note">${fmt(d.price)}</span></span><button class="add-mini" aria-label="${T('add_to_cart', dishName(d))}" onclick="addToCart('${d.id}')">+</button></div>`).join('')
+    : `<p class="field-note" style="margin:0">${T('side_favs_empty')}</p>`);
+}
+
+function clearNameError(){
+  document.getElementById('name-error').hidden = true;
+  document.getElementById('input-nombre').removeAttribute('aria-invalid');
+  document.getElementById('input-apellido').removeAttribute('aria-invalid');
+}
+
+function pagar(){
+  const entries = cartEntries().map(e => ({...e, note:(cartNotes[e.id]||'').trim()}));
+  if (entries.length === 0) return;
+  unlockAudio();
+  const nombre = (document.getElementById('input-nombre').value || '').trim();
+  const apellido = (document.getElementById('input-apellido').value || '').trim();
+  const nombreEl = document.getElementById('input-nombre'), apellidoEl = document.getElementById('input-apellido');
+  const nameErr = document.getElementById('name-error');
+  if (!nombre || !apellido){
+    nameErr.hidden = false;
+    if (!nombre) nombreEl.setAttribute('aria-invalid','true'); else nombreEl.removeAttribute('aria-invalid');
+    if (!apellido) apellidoEl.setAttribute('aria-invalid','true'); else apellidoEl.removeAttribute('aria-invalid');
+    announce(T('name_error'));
+    (!nombre ? nombreEl : apellidoEl).focus();
+    return;
+  }
+  clearNameError();
+  if (payMethod === 'card' && !profile.card){
+    const err = document.getElementById('confirmar-error');
+    err.hidden = false;
+    document.getElementById('confirmar-error-text').textContent = T('need_method');
+    announce(T('need_method'));
+    cardFormOpen = true; renderPayment();
+    document.getElementById('card-number').focus();
+    return;
+  }
+  document.getElementById('confirmar-error').hidden = true;
+  const payLabel = payMethod === 'cash' ? T('pay_cash_label') : cardLabel(profile.card);
+  customerName = [nombre, apellido].filter(Boolean).join(' ') || T('your_data');
+  document.getElementById('inicio-greeting').textContent = T('greeting') + ' ' + (nombre || profile.nombre);
+  try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch(e){}
+  const btn = document.getElementById('btn-pagar');
+  const label = document.getElementById('btn-pagar-label');
+  btn.disabled = true;
+  const prevHTML = label.innerHTML;
+  label.innerHTML = `<span class="spinner" aria-hidden="true"></span> ${T('confirming')}`;
+  announce(T('confirming_announce'));
+  setTimeout(() => {
+    const totalSeconds = prepSecondsFor(entries);
+    const queueInitial = DEMO_FAST ? 2 : 1 + Math.floor(Math.random()*3);   // 1–3 orders ahead, drops as time passes
+    const orderTotal = entries.reduce((s,e)=>s+e.price*e.qty, 0);
+    const orderId = String(1000 + Math.floor(Math.random()*9000));
+    order = { id: orderId, items: entries, total: orderTotal, stage: 0, totalSeconds, remaining: totalSeconds,
+              endsAt: Date.now() + totalSeconds*1000, customerName, queueInitial, queueAhead: queueInitial, payLabel };
+    saveOrder();
+    cart = {}; cartNotes = {};
+    profile.nombre = nombre || profile.nombre;
+    profile.apellido = apellido || profile.apellido;
+    profile.historial.unshift({
+      id: orderId,
+      date: new Date().toLocaleString(lang==='en' ? 'en-US' : 'es-CO', { dateStyle:'medium', timeStyle:'short' }),
+      items: entries.map(e => ({ id: e.id, name: dishName(e), qty: e.qty, note: e.note })),
+      total: orderTotal,
+    });
+    if (profile.historial.length > 12) profile.historial.length = 12;
+    saveProfile();
+    renderInicioPreview(); renderMenuFull(); renderCuenta();
+    label.innerHTML = prevHTML;
+    btn.disabled = false;
+    goTab('pedidos');
+    showScreen('estado');
+    startOrderTimer();
+    sfx('success');
+    announce(T('order_confirmed'));
+  }, 900);
+}
+
+function renderEstado(){
+  const hasOrder = !!order;
+  document.getElementById('estado-vacio-card').hidden = hasOrder;
+  document.getElementById('estado-activo-card').hidden = !hasOrder;
+  document.getElementById('estado-code').hidden = !hasOrder;
+  if (!hasOrder) return;
+  document.getElementById('estado-code').textContent = T('order_hash') + order.id + ' · ' + order.customerName;
+  document.getElementById('estado-bignum').textContent = '#' + order.id;
+  const rc = document.getElementById('rate-card');
+  document.getElementById('pickup-card').hidden = !(order.stage === 2) || !rc.hidden;
+  document.getElementById('btn-cancel-order').hidden = order.stage === 2;
+  const stageLabels = [T('stage_received'), T('stage_prep'), T('stage_ready')];
+  const stepperHTML = stageLabels.map((label,i) => {
+    const cls = i < order.stage ? 'is-done' : i === order.stage ? 'is-active' : '';
+    const line = i > 0 ? `<div class="step-line ${i<=order.stage?'is-filled':''}"></div>` : '';
+    const svgs = [
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="1"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>',
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="11" r="7"/><rect x="6" y="5" width="12" height="3" rx="1.5" fill="currentColor" stroke="none"/></svg>',
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>'
+    ];
+    return line + `<div class="step ${cls}">
+        <div class="step-circle" aria-hidden="true">${svgs[i]}</div>
+        <div class="step-label">${label}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('estado-stepper').innerHTML = stepperHTML;
+  const msgs = [T('msg_received'), T('msg_prep'), T('msg_ready')];
+  document.getElementById('estado-msg').textContent = msgs[order.stage];
+  const pct = order.totalSeconds ? Math.min(100, Math.round((1 - order.remaining/order.totalSeconds)*100)) : 100;
+  document.getElementById('estado-progress').style.width = pct + '%';
+  document.getElementById('estado-progress-track').hidden = order.stage === 2;
+  document.getElementById('estado-sub').textContent = order.stage < 2
+    ? T('ready_in', fmtTime(order.remaining))
+    : T('pickup_now');
+  document.getElementById('estado-queue').textContent = (order.stage < 2 && order.queueAhead > 0) ? T('queue_ahead', order.queueAhead) : '';
+  document.getElementById('estado-cart-rows').innerHTML = order.items.map(e => {
+    const noteHtml = e.note ? ` <span style="color:var(--muted); font-size:.78rem">(${escapeHtml(e.note)})</span>` : '';
+    return `<div class="row"><span>${e.qty}x&nbsp; ${dishName(e)}${noteHtml}</span><span>${fmt(e.price*e.qty)}</span></div>`;
+  }).join('') + `<div class="row total"><span>${T('total')}</span><span>${fmt(order.total)}</span></div>` + (order.payLabel ? `<div class="row" style="margin-top:6px; color:var(--muted); font-size:.85rem"><span>${T('pay_row')}</span><span>${escapeHtml(order.payLabel)}</span></div>` : '');
+}
+function cancelarPedido(){
+  order = null; saveOrder(); document.title = 'NutriTurno';
+  clearInterval(orderTimerHandle);
+  orderTimerHandle = null;
+  closeReadyModal();
+  renderEstado();
+  toast(T('order_cancelled'));
+  announce(T('order_cancelled'));
+}
+
+/* ---- Cuenta (local demo account): name, favorites, order history ---- */
+function emptyArt(kind){
+  const A = 'var(--amber)', D = 'var(--amber-d)', B = 'var(--amber-bg)';
+  const art = {
+    cart: `<ellipse cx="40" cy="66" rx="24" ry="4" fill="${B}"/><path d="M16 30h48l-5 28a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5z" fill="${B}" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 30c0-9 5-16 12-16s12 7 12 16" fill="none" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="44" r="2.4" fill="${A}"/><circle cx="49" cy="44" r="2.4" fill="${A}"/><path d="M34 52q6 5 12 0" fill="none" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/>`,
+    history: `<ellipse cx="40" cy="68" rx="22" ry="3.5" fill="${B}"/><path d="M22 12h36v52l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="${B}" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 26h20M30 35h20M30 44h12" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/><circle cx="56" cy="18" r="5" fill="${A}"/>`,
+    fav: `<ellipse cx="40" cy="68" rx="20" ry="3.5" fill="${B}"/><path d="M40 12l8.4 17 18.6 2.7-13.5 13.2 3.2 18.6L40 55l-16.7 8.5 3.2-18.6L13 31.7 31.6 29z" fill="${B}" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="62" cy="14" r="2.6" fill="${A}"/><circle cx="16" cy="18" r="2" fill="${A}"/>`,
+    plate: `<ellipse cx="40" cy="64" rx="30" ry="5" fill="${B}"/><circle cx="40" cy="42" r="22" fill="${B}" stroke="${D}" stroke-width="2.5"/><circle cx="40" cy="42" r="13" fill="none" stroke="${D}" stroke-width="2" stroke-dasharray="3 4"/><path d="M30 14q-3-4 0-8M40 14q-3-4 0-8M50 14q-3-4 0-8" fill="none" stroke="${A}" stroke-width="2.5" stroke-linecap="round"/>`
+  };
+  return `<svg viewBox="0 0 80 80" aria-hidden="true">${art[kind] || ''}</svg>`;
+}
+function dishIdFromName(name){
+  const n = String(name||'').trim().toLowerCase();
+  const d = DISHES.find(x => x.name.toLowerCase() === n) || DISHES.find(x => DISH_I18N[x.id] && DISH_I18N[x.id].name.toLowerCase() === n);
+  return d ? d.id : null;
+}
+function reorder(orderId){
+  const h = profile.historial.find(x => String(x.id) === String(orderId)); if (!h) return;
+  let n = 0;
+  h.items.forEach(it => {
+    const id = (it.id && DISHES.some(d => d.id === it.id)) ? it.id : dishIdFromName(it.name);
+    if (!id) return;
+    cart[id] = (cart[id]||0) + (it.qty||1); n += (it.qty||1);
+    if (it.note && !cartNotes[id]) cartNotes[id] = it.note;
+  });
+  if (!n){ toast(T('reorder_none')); announce(T('reorder_none')); return; }
+  sfx('add'); setTimeout(() => sfx('add'), 90);
+  toast(T('reordered', n)); announce(T('reordered', n));
+  renderInicioPreview(); renderMenuFull();
+  goTab('menu'); showScreen('confirmar');
+}
+function renderCuenta(){
+  const cp = document.getElementById('cuenta-pay-text');
+  if (cp){
+    cp.textContent = profile.card ? cardLabel(profile.card) : T('no_card');
+    document.getElementById('cuenta-pay-acts').innerHTML = profile.card
+      ? `<button type="button" class="btn-ghost" style="padding:0" onclick="accOpenForm()">${T('change')}</button> <button type="button" class="btn-ghost" style="padding:0" onclick="removeCard()">${T('remove_card')}</button>`
+      : (accFormOpen ? '' : `<button type="button" class="btn-ghost" style="padding:0" onclick="accOpenForm()">${T('acc_add_card')}</button>`);
+    const f = document.getElementById('acc-form'); if (f){ f.style.display = accFormOpen ? '' : 'none'; document.getElementById('acc-cancel').hidden = false; }
+  }
+  const nEl = document.getElementById('cuenta-nombre'), aEl = document.getElementById('cuenta-apellido');
+  if (nEl) nEl.value = profile.nombre;
+  if (aEl) aEl.value = profile.apellido;
+  const favs = DISHES.filter(d => profile.favoritos.includes(d.id));
+  const favList = document.getElementById('cuenta-favoritos-list');
+  if (favList){
+    favList.innerHTML = favs.length
+      ? favs.map(d => `<div class="fav-row"><span>★ ${dishName(d)}</span><button class="btn-ghost" style="padding:0" onclick="toggleFavorite('${d.id}')">✕</button></div>`).join('')
+      : `<div class="empty-mini">${emptyArt('fav')}<p class="field-note">${T('cuenta_fav_empty')}</p></div>`;
+  }
+  const histList = document.getElementById('cuenta-historial-list');
+  if (histList){
+    histList.innerHTML = profile.historial.length
+      ? profile.historial.map(h => `
+        <div class="hist-item">
+          <div class="hist-head"><strong>${T('order_hash')}${h.id}</strong><span class="field-note">${escapeHtml(h.date)}</span></div>
+          <div class="field-note">${h.items.map(it => `${it.qty}x ${escapeHtml(it.name)}${it.note?` (${escapeHtml(it.note)})`:''}`).join(', ')}</div>
+          <div class="hist-actions"><span style="font-weight:700">${fmt(h.total)}${h.rating ? ` <span class="hist-stars" title="${T('your_rating')}">${'★'.repeat(h.rating)}${'☆'.repeat(5-h.rating)}</span>` : ''}</span><button type="button" class="reorder-btn" onclick="reorder('${h.id}')">${T('reorder')}</button></div>
+        </div>`).join('')
+      : `<div class="empty-mini">${emptyArt('history')}<p class="field-note">${T('cuenta_hist_empty')}</p></div>`;
+  }
+}
+function guardarCuenta(){
+  profile.nombre = (document.getElementById('cuenta-nombre').value || '').trim() || profile.nombre;
+  profile.apellido = (document.getElementById('cuenta-apellido').value || '').trim() || profile.apellido;
+  saveProfile();
+  document.getElementById('input-nombre').value = profile.nombre;
+  document.getElementById('input-apellido').value = profile.apellido;
+  document.getElementById('inicio-greeting').textContent = T('greeting') + ' ' + profile.nombre;
+  toast(T('cuenta_save'));
+  announce(T('cuenta_save'));
+}
+function limpiarHistorial(){
+  profile.historial = [];
+  saveProfile();
+  renderCuenta();
+}
+
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('is-active'));
+  document.getElementById('screen-' + name).classList.add('is-active');
+  document.getElementById('app-main').scrollTop = 0;
+  if (name === 'confirmar') renderConfirmar();
+  if (name === 'estado') renderEstado();
+  if (name === 'cuenta') renderCuenta();
+  if (name === 'cocina') renderKitchen();
+  if (name !== 'cocina') document.getElementById('btn-kitchen').setAttribute('aria-pressed','false');
+  if (name === 'inicio') stagger('inicio-dish-preview');
+  if (name === 'menu-full') stagger('menu-dish-list');
+  updateBubble(true);
+}
+function goTab(tab){
+  sfx('tap');
+  document.querySelectorAll('.tabbar button[data-tab]').forEach(b => {
+    if (b.dataset.tab === tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  if (tab === 'menu') showScreen('inicio');
+  if (tab === 'pedidos') showScreen('estado');
+  if (tab === 'cuenta') showScreen('cuenta');
+}
+
+function setDevice(mode){
+  document.getElementById('device').dataset.mode = mode;
+  document.getElementById('btn-mobile').setAttribute('aria-pressed', String(mode==='mobile'));
+  document.getElementById('btn-desktop').setAttribute('aria-pressed', String(mode==='desktop'));
+  renderInicioPreview();
+}
+
+/* the old sticky bottom cart bar was replaced by the floating bubble (see updateBubble) */
+
+document.getElementById('card-form-slot').innerHTML = payFormHTML('card');
+document.getElementById('acc-form-slot').innerHTML = payFormHTML('acc');
+document.getElementById('estado-empty-art').innerHTML = '<div class="empty-mini">' + emptyArt('plate') + '</div>';
+applyTheme();
+applyI18n();
+renderChips();
+restoreOrder();
+renderPayment();
+if (window.innerWidth >= 900) setDevice('desktop');
+(function(){ const s = document.getElementById('splash'); const hide = () => { s.classList.add('is-hidden'); setTimeout(() => s.remove(), 600); }; setTimeout(hide, 1500); s.addEventListener('click', hide); })();
+stagger('inicio-dish-preview'); updateBubble(true); renderInicioSide();
+if (kitchenTab){ document.title = 'NutriTurno · Cocina'; toggleKitchen(true); }
+renderInicioPreview();
+renderMenuFull();
+renderEstado();
+renderCuenta();
+document.getElementById('input-nombre').value = profile.nombre;
+document.getElementById('input-apellido').value = profile.apellido;
+document.getElementById('inicio-greeting').textContent = T('greeting') + ' ' + profile.nombre;
+</script>
+>>>>>>> parent of d7ba994 (AUtomatico scan de uso)
